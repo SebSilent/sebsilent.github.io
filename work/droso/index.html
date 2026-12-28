@@ -43,9 +43,20 @@
   </div>
 </section>
 
-<section class="case-section">
-  <div class="wrap-narrow">
-    <h2>What this is, exactly</h2>
+<div class="wrap">
+<div class="case-layout">
+<aside class="case-toc" aria-label="Case study sections">
+<div class="toc-head">Contents</div>
+<a href="#what-this-is-exactly">What this is, exactly</a>
+<a href="#decision-and-learning-cycle">Decision and learning cycle</a>
+<a href="#engineering-decisions-worth-attention">Engineering decisions worth attention</a>
+<a href="#evaluation-including-the-negative-results">Evaluation, including the negative results</a>
+<a href="#limitations-and-unresolved-questions">Limitations and unresolved questions</a>
+<a href="#inspect-it">Inspect it</a>
+</aside>
+<div class="case-content">
+<section class="case-section" id="what-this-is-exactly">
+<h2>What this is, exactly</h2>
     <p>Droso is a research project, and the distinction between what it is and what it is not is part of the design. It is not a biophysical simulation of a fly brain, and it is not a claim of emergent general intelligence. It is a firing-rate simulation over a measured subgraph of the real connectome, with an agent loop, a language organ, memory, and a reasoning harness built on top, where learning happens through a three-factor plasticity rule rather than through gradient descent on a network of weights chosen by a human.</p>
     <p>The substrate is real published data: the BANC v888 reconstruction, carved to a signed core graph of <strong>12,867 neurons and 173,294 synapses</strong>. The counts are asserted by tests, not by prose.</p>
     <table class="cost-table" style="margin:16px 0">
@@ -60,12 +71,10 @@
       </tbody>
     </table>
     <p>More than 20,000 plastic synapse weights accumulate per running instance, on top of the static graph. The plasticity rule is three-factor: eligibility traces what was active in a decision, dopamine scores its outcome, and timing gates the write.</p>
-  </div>
 </section>
 
-<section class="case-section">
-  <div class="wrap">
-    <h2>Decision and learning cycle</h2>
+<section class="case-section" id="decision-and-learning-cycle">
+<h2>Decision and learning cycle</h2>
     <figure class="figure">
       <img src="/assets/img/droso-cycle.svg" alt="Diagram of the Droso decision and learning cycle over the connectome substrate">
       <figcaption>Percept to synaptic write. The organs at the bottom are the parts a conventional agent would call the loop; every attempt below them still passes through the connectome so the eligibility trace the learning rule requires actually exists.</figcaption>
@@ -78,12 +87,10 @@
         <p style="font-size:15px">The organs on top: a language organ holding word meaning in a semantic association matrix updated by Hebbian learning, a sequence organ that produces output word by word, a goal organ on the same neuron class as sensory input (decay half-life of 180 seconds), a two-tier reasoning harness, and a program synthesiser with typed holes. Role recovery, deciding who did what to what in a recalled sentence, is measurably more reliable for memories formed from actions the agent took than from text it read.</p>
       </div>
     </div>
-  </div>
 </section>
 
-<section class="case-section">
-  <div class="wrap-narrow">
-    <h2>Engineering decisions worth attention</h2>
+<section class="case-section" id="engineering-decisions-worth-attention">
+<h2>Engineering decisions worth attention</h2>
 
     <h3>Evidence, not assertion, promotes a procedure</h3>
     <p>Candidate procedures, including answers received from the external language model, are promoted to trusted state only through a weighted evidence gate: code lines actually executed by a passing test carry the most weight, a task's own assertions accepting the candidate carries the same, running without being exercised carries little, and compiling or parsing carries none. The gate applies to everything, so an external model can contribute facts but cannot skip verification.</p>
@@ -96,12 +103,10 @@
 
     <h3>The selection harness scores brains, not code cuts</h3>
     <p>A genome of the scalars the organs already read is applied to a freshly built house per ask, and scored on the frozen 24 plus 18 rewordings. Fitness is a tuple with a hard constraint first: zero frozen passes lost. No weighted sums, no trading a real pass for a paraphrase score.</p>
-  </div>
 </section>
 
-<section class="case-section">
-  <div class="wrap-narrow">
-    <h2>Evaluation, including the negative results</h2>
+<section class="case-section" id="evaluation-including-the-negative-results">
+<h2>Evaluation, including the negative results</h2>
     <p>The measurement layer is the most honestly developed part of the project, and the numbers below come from artifacts committed with their provenance.</p>
     <table class="cost-table" style="margin:16px 0">
       <thead><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead>
@@ -123,32 +128,30 @@
     <div class="scope">
       <p><b>Scope</b> These figures come from snapshot runs at recorded commits, with the file each figure came from listed in the README's snapshot table. The held-out battery is 24 asks designed by the project itself over a narrow language domain, and the paraphrase probes show 0/14, so generalisation beyond taught phrasings is not demonstrated and is stated not to be. Droso is not a finished system; it is an instrument that produces measurable false negatives about its own architecture.</p>
     </div>
-  </div>
 </section>
 
-<section class="case-section">
-  <div class="wrap-narrow">
-    <h2>Limitations and unresolved questions</h2>
+<section class="case-section" id="limitations-and-unresolved-questions">
+<h2>Limitations and unresolved questions</h2>
     <ul>
       <li>The score has not moved off 19/24 organ-only; the coverage-gate boundary is now diagnosed down to individual asks, and the conclusion is that the guard and the failures are jointly unsatisfiable by the current mechanism. The next step needs a way to represent absence, which is pre-registered as a design, not built.</li>
       <li>One test calls a method that is not defined in the codebase, and whether any live path lets the external model execute actions directly is unresolved; the knowledge channel is text-only today.</li>
       <li>An earlier population-merge experiment appeared to show a gain from merging independent instances; once the measurement was corrected, the gain did not hold, and the experiment's status is recorded as unresolved rather than re-narrated.</li>
       <li>Role recovery from read-formed memories is weaker than from action-formed memories, and that asymmetry is reported rather than tuned away.</li>
     </ul>
-  </div>
 </section>
 
-<section class="case-section">
-  <div class="wrap-narrow">
-    <h2>Inspect it</h2>
+<section class="case-section" id="inspect-it">
+<h2>Inspect it</h2>
     <ul>
       <li><a href="https://github.com/SebSilent/Droso">github.com/SebSilent/Droso</a> · source, tests, tools, evidence files</li>
       <li><a href="https://sebsilent.github.io/Droso/">Project notes site</a> · the running record of the experiments</li>
       <li><a href="https://doi.org/10.7910/DVN/7WTH1N">BANC v888</a> · the connectome data this work builds on (CC BY 4.0, cited in the repo)</li>
       <li><code>docs/evidence/</code> · every experiment E8 through E24, with pre-registrations and refutations</li>
     </ul>
-  </div>
 </section>
+</div>
+</div>
+</div>
 
 <div class="wrap case-foot">
   <a href="/work/bonsai-harness/">← Previous: Bonsai Harness</a>

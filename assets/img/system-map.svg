@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" role="img" aria-label="System map: Tacit, Bonsai Harness and Droso, each with its mechanism and measured evidence">
+  <rect width="560" height="380" fill="#101518"/>
+  <defs>
+    <marker id="hm-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#5cbcaf"/>
+    </marker>
+    <style>
+      .n  { font: 500 13px ui-monospace, Menlo, Consolas, monospace; fill: #e8eeec; letter-spacing: .1em; }
+      .m  { font: 11px ui-monospace, Menlo, Consolas, monospace; fill: #a3b3af; }
+      .s  { font: 10px ui-monospace, Menlo, Consolas, monospace; fill: #7a8782; letter-spacing: .06em; }
+      .v  { font: 500 15px ui-monospace, Menlo, Consolas, monospace; fill: #86dccf; }
+      .box{ fill: #151d20; stroke: rgba(220,232,230,.2); }
+      .ln { stroke: #5cbcaf; stroke-width: 1.2; fill: none; }
+      .rl { stroke: rgba(220,232,230,.14); stroke-width: 1; }
+    </style>
+  </defs>
+
+  <!-- rails -->
+  <text x="24" y="30" class="s">SYSTEM</text>
+  <text x="536" y="30" text-anchor="end" class="s">MEASURED</text>
+  <line x1="24" y1="42" x2="536" y2="42" class="rl"/>
+
+  <!-- Tacit -->
+  <rect x="24" y="62" width="512" height="82" rx="2" class="box"/>
+  <rect x="24" y="62" width="3" height="82" fill="#5cbcaf"/>
+  <text x="44" y="88" class="n">TACIT</text>
+  <text x="44" y="110" class="m">turn = killable subprocess · prompt = 1,266 chars</text>
+  <text x="44" y="128" class="s">local-first · no telemetry · append-only audit</text>
+  <text x="512" y="96" text-anchor="end" class="v">~841 tok</text>
+  <text x="512" y="116" text-anchor="end" class="s">minimal profile</text>
+
+  <!-- Bonsai -->
+  <rect x="24" y="162" width="512" height="82" rx="2" class="box"/>
+  <rect x="24" y="162" width="3" height="82" fill="#5cbcaf"/>
+  <text x="44" y="188" class="n">BONSAI HARNESS</text>
+  <text x="44" y="210" class="m">context recompiled per turn, never replayed</text>
+  <text x="44" y="228" class="s">.mind store · frozen desk contract · evidence-gated writes</text>
+  <text x="512" y="196" text-anchor="end" class="v">97 tests</text>
+  <text x="512" y="216" text-anchor="end" class="s">offline, deterministic</text>
+
+  <!-- Droso -->
+  <rect x="24" y="262" width="512" height="82" rx="2" class="box"/>
+  <rect x="24" y="262" width="3" height="82" fill="#5cbcaf"/>
+  <text x="44" y="288" class="n">DROSO</text>
+  <text x="44" y="310" class="m">decisions on a reconstructed fly connectome</text>
+  <text x="44" y="328" class="s">12,867 neurons · three-factor plasticity · organs</text>
+  <text x="512" y="296" text-anchor="end" class="v">19 / 24</text>
+  <text x="512" y="316" text-anchor="end" class="s">held-out, organ-only</text>
+
+  <!-- connectors -->
+  <line x1="280" y1="144" x2="280" y2="158" class="ln" marker-end="url(#hm-arr)"/>
+  <line x1="280" y1="244" x2="280" y2="258" class="ln" marker-end="url(#hm-arr)"/>
+</svg>

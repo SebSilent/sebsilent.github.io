@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="Sebastián (SebSilent) · Agent Systems Engineer">
 <meta name="twitter:description" content="Agent runtimes, persistent memory, execution controls, and evaluations that measure what actually works.">
 <meta name="twitter:image" content="https://sebsilent.github.io/assets/img/og.png">
-<meta name="theme-color" content="#0d1112">
+<meta name="theme-color" content="#0b0f10">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">
 {
@@ -59,19 +59,27 @@
 
 <section class="hero">
   <div class="wrap">
-    <p class="kicker">Agent systems engineer · Santiago, CL · UTC-3</p>
-    <h1>I build the systems <em>around</em> language models.</h1>
-    <p class="hero-lede">Agent runtimes, persistent memory, execution controls, and the evaluation harnesses that measure what actually works. Three systems you can read, run, and check: a coding agent that quotes what every turn costs, a harness that compiles context instead of replaying it, and an agent whose decisions run on a reconstructed fly connectome.</p>
-    <div class="hero-cta">
-      <a class="btn" href="#work">Selected work</a>
-      <a class="btn btn--ghost" href="https://github.com/SebSilent">GitHub</a>
-      <a class="btn btn--ghost" href="mailto:ssilent@protonmail.com">ssilent@protonmail.com</a>
-    </div>
-    <div class="hero-meta">
-      <span><b>10+ years</b> shipping commercial software</span>
-      <span><b>C/C++</b> systems foundation</span>
-      <span><b>Python</b> primary for agent infrastructure</span>
-      <span><b>Santiago, CL</b> · UTC-3 · remote</span>
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Agent systems engineer · Santiago, CL · UTC-3</p>
+        <h1>I build the systems <em>around</em> language models.</h1>
+        <p class="hero-lede">Runtimes, memory, execution controls, and the evaluation harnesses that tell you whether any of it works. Three programs I wrote alone and still maintain: a coding agent that quotes what every turn costs, a harness that compiles context instead of replaying it, and an agent whose decisions run on a reconstructed fly connectome.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#work">Selected work</a>
+          <a class="btn btn--ghost" href="https://github.com/SebSilent">GitHub</a>
+          <a class="btn btn--ghost" href="mailto:ssilent@protonmail.com">Email</a>
+        </div>
+        <div class="hero-meta">
+          <span><b>10+ years</b> shipping commercial software</span>
+          <span><b>C/C++</b> systems foundation</span>
+          <span><b>Python</b> for agent infrastructure</span>
+        </div>
+      </div>
+      <div class="panel schematic">
+        <div class="schematic-head"><span><b>SYS.MAP</b> / three systems</span><span>rev. current</span></div>
+        <img src="/assets/img/system-map.svg" alt="System map of Tacit, Bonsai Harness and Droso with their measured evidence">
+        <div class="schematic-foot"><span>source: github.com/SebSilent</span><span>no telemetry</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -105,25 +113,30 @@
   </div>
 </section>
 
-<!-- 01 · Tacit: the numbers are the presentation -->
+<!-- 01 · Tacit -->
 <section class="section work1">
   <div class="wrap">
-    <div class="section-head">
-      <span class="n">01</span>
-      <h2>Tacit</h2>
+    <div class="dossier">
+      <span class="id">01 / TACIT</span>
+      <span class="chip">Python</span>
+      <span class="chip">FastAPI</span>
+      <span class="chip">no build step</span>
+      <span class="chip">MIT</span>
+      <span class="status">active</span>
     </div>
     <div class="work1-grid">
       <div>
-        <p class="lede">A coding agent you run yourself and use in your browser. One Python program serving plain web pages: no build step, no database, no accounts, no telemetry. Requests go only to the provider you configure.</p>
+        <h3>The coding agent you can read</h3>
+        <p class="lede">One Python program serving plain web pages. No build step, no database, no accounts, no telemetry. Requests go only to the provider you configure.</p>
         <p>A coding harness is the part of the stack you are supposed to be able to read. Tacit makes its operating mechanics inspectable: the prompt is small enough to print, every tool schema is accounted for, every turn runs in a subprocess you can kill, and every decision lands in an append-only audit log.</p>
-        <p>The measured part is the point. The standing prompt is 1,266 characters, pinned by a test, and the whole fixed cost of a turn is computed from the live configuration and published rather than estimated by hand.</p>
-        <p class="kicker kicker--faded" style="margin-top:26px"><a href="/work/tacit/">Read the case study →</a></p>
-        <p style="font-size:14px; color:var(--fadetext)"><a href="https://github.com/SebSilent/Tacit">Source</a> · <a href="https://sebsilent.github.io/Tacit/">Documentation</a> · <a href="https://sebsilent.github.io/Tacit/demo.html">Live demo</a></p>
+        <p>The measured part is the point. The standing prompt is 1,266 characters, pinned by a test, and the fixed cost of a turn is computed from the live configuration rather than typed into a table.</p>
+        <p class="kicker kicker--faded" style="margin-top:28px"><a href="/work/tacit/">Read the case study →</a></p>
+        <p style="font-size:13px; color:var(--fadetext); font-family:var(--mono)"><a href="https://github.com/SebSilent/Tacit">source</a> · <a href="https://sebsilent.github.io/Tacit/">docs</a> · <a href="https://sebsilent.github.io/Tacit/demo.html">demo</a></p>
       </div>
       <div>
         <table class="cost-table">
-          <caption class="kicker kicker--faded" style="text-align:left; padding:0 0 10px; caption-side:top">Fixed cost of one turn, before your question is read</caption>
-          <thead><tr><th scope="col">Profile</th><th scope="col">Tools</th><th scope="col">Standing prompt</th><th scope="col">Est. tokens</th></tr></thead>
+          <caption class="kicker kicker--faded" style="text-align:left; padding:0 0 12px; caption-side:top">Fixed cost of one turn, before your question is read</caption>
+          <thead><tr><th scope="col">Profile</th><th scope="col">Tools</th><th scope="col">Prompt</th><th scope="col">Est. tokens</th></tr></thead>
           <tbody>
             <tr><td><b>Minimal</b></td><td>7</td><td>1,266 chars</td><td class="big"><b>~841</b></td></tr>
             <tr><td><b>Default</b></td><td>22</td><td>1,266 chars</td><td class="big"><b>~2,304</b></td></tr>
@@ -131,25 +144,28 @@
             <tr><td>Hermes Agent</td><td>32</td><td>23,370 chars</td><td>~18,970</td></tr>
           </tbody>
         </table>
-        <dl style="margin:26px 0 0">
-          <div class="fact-row"><span class="k">Execution</span><span class="v">one <b>killable subprocess per turn</b>, two-stage stop, sessions keyed by id</span></div>
-          <div class="fact-row"><span class="k">Context</span><span class="v">compaction against a <b>fixed ~33k reserve</b>; the tail kept by token budget</span></div>
-          <div class="fact-row"><span class="k">Tools</span><span class="v">MCP schemas <b>join on first use</b>; a 50-tool server is free until touched</span></div>
-          <div class="fact-row"><span class="k">Sandbox</span><span class="v">reports what it enforces; on Windows it says plainly that isolation is <b>not</b> in force</span></div>
-          <div class="fact-row"><span class="k">Caching</span><span class="v">strategy picked per endpoint; one live run served <b>71.1%</b> of prompt tokens from cache</span></div>
-          <div class="fact-row"><span class="k">Audit</span><span class="v"><b>append-only</b> <code style="font-size:12px">audit.jsonl</code>, credentials masked at any depth</span></div>
+        <dl style="margin:28px 0 0">
+          <div class="fact-row"><span class="k">Execution</span><span class="v">one <b>killable subprocess per turn</b>, two-stage stop</span></div>
+          <div class="fact-row"><span class="k">Context</span><span class="v">compaction against a <b>fixed ~33k reserve</b></span></div>
+          <div class="fact-row"><span class="k">Tools</span><span class="v">MCP schemas <b>join on first use</b>; 50 tools cost nothing until touched</span></div>
+          <div class="fact-row"><span class="k">Sandbox</span><span class="v">reports what it enforces; on Windows it says isolation is <b>not</b> in force</span></div>
+          <div class="fact-row"><span class="k">Caching</span><span class="v">per-endpoint strategy; one run served <b>71.1%</b> of prompt tokens from cache</span></div>
+          <div class="fact-row"><span class="k">Audit</span><span class="v"><b>append-only</b> <code style="font-size:12px">audit.jsonl</code>, credentials masked</span></div>
         </dl>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 02 · Bonsai Harness: the concept is the presentation -->
+<!-- 02 · Bonsai Harness -->
 <section class="section work2">
   <div class="wrap">
-    <div class="section-head">
-      <span class="n">02</span>
-      <h2>Bonsai Harness</h2>
+    <div class="dossier">
+      <span class="id">02 / BONSAI HARNESS</span>
+      <span class="chip">Python</span>
+      <span class="chip">SQLite</span>
+      <span class="chip">frozen contract v1.0</span>
+      <span class="status">active</span>
     </div>
     <div class="work2-grid">
       <figure class="figure">
@@ -157,43 +173,51 @@
         <figcaption>The turn cycle: nothing accumulates. The desk is recompiled from .mind and the percept, the model honours pages back, and verified writes return through the commit pipeline.</figcaption>
       </figure>
       <div>
-        <p class="lede" style="color:var(--text)">A small-context model should not need its entire conversation shipped to it on every request. Bonsai Harness never replays a transcript. Every turn, the harness compiles one bounded system row from durable state and the current percept, on a frozen wire contract.</p>
-        <p>The ideas are separated cleanly: durable knowledge lives in a versioned SQLite store with content-addressed blobs, the compiler turns selected state plus the percept into a deterministic, token-accounted desk, and the model's immediate context is the desk itself. FOCUS pages honour into the next turn; SAVE, PIN and DELTA proposals only land in memory after an evidence-resolved commit pipeline accepts them.</p>
+        <h3>Context is recompiled, never accumulated</h3>
+        <p class="lede">A small-context model should not need its entire conversation shipped to it on every request. Bonsai Harness never replays a transcript. Every turn, the harness compiles one bounded system row from durable state and the current percept, on a frozen wire contract.</p>
+        <p>The separation is the architecture: durable knowledge lives in a versioned SQLite store with content-addressed blobs, the compiler turns selected state plus the percept into a deterministic, token-accounted desk, and the model's immediate context is the desk itself. FOCUS pages honour into the next turn; SAVE, PIN and DELTA proposals land only after an evidence-resolved commit pipeline accepts them.</p>
         <p>Overflow is refused rather than truncated. Unselected memory still appears as addressable stubs, which is how a needle stored 40 turns earlier gets found. A deterministic phase machine, memory daemons, multi-hop search, and an adversarial-readout parliament mode ride on the same store.</p>
-        <p class="kicker kicker--faded" style="margin-top:26px"><a href="/work/bonsai-harness/">Read the case study →</a></p>
-        <p style="font-size:14px; color:var(--fadetext)"><a href="https://github.com/SebSilent/Bonsai-Harness">Source and bench methodology</a></p>
+        <p class="kicker kicker--faded" style="margin-top:28px"><a href="/work/bonsai-harness/">Read the case study →</a></p>
+        <p style="font-size:13px; color:var(--fadetext); font-family:var(--mono)"><a href="https://github.com/SebSilent/Bonsai-Harness">source + bench</a></p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 03 · Droso: the evidence is the presentation -->
+<!-- 03 · Droso -->
 <section class="section work3">
   <div class="wrap">
-    <div class="section-head">
-      <span class="n">03</span>
-      <h2>Droso</h2>
+    <div class="dossier">
+      <span class="id">03 / DROSO</span>
+      <span class="chip">Python</span>
+      <span class="chip">BANC v888</span>
+      <span class="chip">research</span>
+      <span class="status">ongoing</span>
     </div>
     <div class="work3-grid">
       <div>
-        <p class="lede" style="color:var(--text)">An agent whose decision process is a firing-rate simulation over a reconstructed section of the Drosophila connectome. Language, memory, planning, and program synthesis are organs on top of it, each with its own state, updated by the agent's own activity as it runs.</p>
+        <h3>An agent whose decisions run on a fly connectome</h3>
+        <p class="lede">A firing-rate simulation over a reconstructed section of the Drosophila connectome. Language, memory, planning, and program synthesis are organs on top of it, each with its own state, updated by the agent's own activity as it runs.</p>
         <p>This is research the way research actually goes: the substrate is real data, the learning rule is a three-factor dopaminergic plasticity rule, and every claim is measured against held-out scripts, guard scripts, and a generation-based selection harness. When an experiment fails, the failure and its diagnosis are published in the repository alongside the code.</p>
-        <figure class="figure" style="margin-top:34px">
+        <figure class="figure" style="margin-top:32px">
           <img src="/assets/img/droso-cycle.svg" alt="Diagram of the Droso decision and learning cycle" loading="lazy">
           <figcaption>The decision and learning cycle. Ten generations of scalar mutation have not beaten the control genome, and that negative result is part of the record.</figcaption>
         </figure>
-        <p class="kicker kicker--faded" style="margin-top:26px"><a href="/work/droso/">Read the case study →</a></p>
-        <p style="font-size:14px; color:var(--fadetext)"><a href="https://github.com/SebSilent/Droso">Source</a> · <a href="https://sebsilent.github.io/Droso/">Project notes</a></p>
+        <p class="kicker kicker--faded" style="margin-top:28px"><a href="/work/droso/">Read the case study →</a></p>
+        <p style="font-size:13px; color:var(--fadetext); font-family:var(--mono)"><a href="https://github.com/SebSilent/Droso">source</a> · <a href="https://sebsilent.github.io/Droso/">notes</a></p>
       </div>
-      <div class="ledger" style="margin-top:6px">
-        <div class="ledger-row"><span>12,867</span><span style="color:var(--muted); padding:8px 0">neurons in the carved core graph (BANC v888)</span></div>
-        <div class="ledger-row"><span>173,294</span><span style="color:var(--muted); padding:8px 0">synapses, signed; 20k+ plastic weights per instance</span></div>
-        <div class="ledger-row"><span>4,419</span><span style="color:var(--muted); padding:8px 0">Kenyon cells, sparse k-of-n encoding of input</span></div>
-        <div class="ledger-row"><span>85 / 12</span><span style="color:var(--muted); padding:8px 0">mushroom body outputs, winner-take-all over 12 pools</span></div>
-        <div class="ledger-row"><span>19 / 24</span><span style="color:var(--muted); padding:8px 0">held-out asks solved organ-only, no external model</span></div>
-        <div class="ledger-row"><span>8 / 8</span><span style="color:var(--muted); padding:8px 0">guard scripts at 1.00, warm and cold runs</span></div>
-        <div class="ledger-row"><span>6 levers</span><span style="color:var(--muted); padding:8px 0">closed by experiment; four refuted repairs kept, inert, in the organ</span></div>
-        <div class="ledger-row"><span>1,164</span><span style="color:var(--muted); padding:8px 0">tests passed, exit 0, sealed with the interpreter and state used</span></div>
+      <div>
+        <div class="metric-grid">
+          <div class="metric"><div class="value">12,867</div><div class="label">neurons, carved core graph</div></div>
+          <div class="metric"><div class="value">173,294</div><div class="label">synapses, signed</div></div>
+          <div class="metric"><div class="value">4,419</div><div class="label">Kenyon cells, sparse encoding</div></div>
+          <div class="metric"><div class="value">85 / 12</div><div class="label">MBONs, winner-take-all pools</div></div>
+          <div class="metric"><div class="value">19 / 24</div><div class="label">held-out asks, organ-only</div></div>
+          <div class="metric"><div class="value">8 / 8</div><div class="label">guard scripts, warm + cold</div></div>
+          <div class="metric"><div class="value">6</div><div class="label">failure levers closed by probe</div></div>
+          <div class="metric"><div class="value">1,164</div><div class="label">tests passed, sealed run</div></div>
+        </div>
+        <p style="font-size:12px; color:var(--fadetext); font-family:var(--mono); margin-top:14px">figures from committed artifacts; scope stated in the case study</p>
       </div>
     </div>
   </div>
@@ -212,7 +236,7 @@
       </div>
       <div class="spec">
         <h3>Memory and continual learning</h3>
-        <p>Persistent state that survives restarts, evidence-gated recall, approval-first learning, and the honest version: measured negative results when a mechanism does not work.</p>
+        <p>Persistent state that survives restarts, evidence-gated recall, approval-first learning, and measured negative results when a mechanism does not work.</p>
       </div>
       <div class="spec">
         <h3>Evaluation and benchmarking</h3>
@@ -247,7 +271,7 @@
       </div>
       <div>
         <p>The current focus is agent infrastructure, in Python, as the only person on every repo listed above: designing, implementing, instrumenting, and evaluating. The common thread is verifiable behaviour. A claim in a README should point at a test or an artifact, and where the artifact disagrees with the story, the artifact wins.</p>
-        <p>I work from Santiago, Chile (UTC-3), fully remote. CV available on request.</p>
+        <p>I work from Santiago, Chile (UTC-3), fully remote.</p>
       </div>
     </div>
   </div>
@@ -266,6 +290,7 @@
       <div class="fact-row"><span class="k">Location</span><span class="v">Santiago, Chile · UTC-3</span></div>
       <div class="fact-row"><span class="k">Availability</span><span class="v">remote</span></div>
     </dl>
+    <p style="font-size:12px; color:var(--fadetext); font-family:var(--mono); margin-top:22px">CV on request</p>
   </div>
 </section>
 
