@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tacit · case study · Sebastián</title>
+<meta name="description" content="Tacit is a local-first, auditable coding-agent harness: measured prompt overhead, killable turns, lazy tool activation, deterministic compaction, and honest sandbox reporting.">
+<link rel="canonical" href="https://sebsilent.github.io/work/tacit/">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tacit · a local-first, auditable coding-agent harness">
+<meta property="og:description" content="The fixed cost of a turn is measured and published: ~841 tokens Minimal, ~2,304 Default. Subprocess turn isolation, lazy MCP activation, compaction against a fixed reserve.">
+<meta property="og:url" content="https://sebsilent.github.io/work/tacit/">
+<meta property="og:image" content="https://sebsilent.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0d1112">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="mark" href="/"><span class="mark-box" aria-hidden="true">S</span><span>Sebastián</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/" aria-current="page">Work</a>
+      <a href="/about/">About</a>
+      <a href="/#contact">Contact</a>
+      <a class="nav-gh" href="https://github.com/SebSilent" aria-label="GitHub profile"><svg width="19" height="19" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<section class="case-hero">
+  <div class="wrap">
+    <p class="kicker">Case study 01 · Coding-agent harness · Python, FastAPI, no build step</p>
+    <h1>Tacit: the coding agent you can read</h1>
+    <p class="standfirst">A local-first coding agent that runs on your machine, serves plain web pages, sends requests only to the provider you configure, and documents every operating decision with the line of code behind it and a test that enforces it.</p>
+    <div class="case-meta">
+      <a href="https://github.com/SebSilent/Tacit">Source: SebSilent/Tacit</a>
+      <a href="https://sebsilent.github.io/Tacit/">Full documentation</a>
+      <a href="https://sebsilent.github.io/Tacit/demo.html">Scripted-turn demo</a>
+      <span>MIT license</span>
+    </div>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap-narrow">
+    <h2>Problem and motivation</h2>
+    <p>Most coding agents treat the model provider as a black box and the harness around it as an implementation detail. That inverts the reality: the harness is where your money is spent, where your commands run, and where a misbehaving model either gets stopped or does not. If you cannot see the standing prompt, the tool schemas, the sandbox verdict, or the session boundary, you cannot make any of those decisions yourself.</p>
+    <p>Tacit is the readable kind of coding harness: one Python program serving plain web pages, with no build step, no database, no accounts, and no telemetry. Everything you configure lives in plain files under <code>~/.tacit</code>. The design rule is simple: nothing moves without you, and nothing is hidden. The agent's defaults leave memory, learning, sandboxing, and version control off, and a rule it proposes becomes active only when you approve it.</p>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap">
+    <h2>Architecture</h2>
+    <figure class="figure">
+      <img src="/assets/img/tacit-turn.svg" alt="Diagram of one Tacit turn: prompt assembly, turn worker subprocess, provider with cache strategy, compaction and audit trail">
+      <figcaption>One turn, from prompt assembly to audit. The figure is schematic; every box corresponds to a module in <code>backend/</code> and, where the docs cite it, a line number.</figcaption>
+    </figure>
+    <p>The application is a Python backend serving a static front end. Sessions hold turns; every turn runs in its own worker subprocess; the model call goes to the configured provider; tool calls run under the sandbox backend the profile chooses; and the whole decision trail appends to <code>audit.jsonl</code>. The interesting engineering lives at four boundaries:</p>
+    <ul>
+      <li><strong>Turn boundaries:</strong> a turn is a process, not a thread, so stop actually stops.</li>
+      <li><strong>Context boundaries:</strong> prompt content is budgeted per profile and compaction runs against a fixed reserve of the model window.</li>
+      <li><strong>Tool boundaries:</strong> capability sets are explicit, and MCP tool schemas join the prompt only on first use.</li>
+      <li><strong>Trust boundaries:</strong> sandboxing reports what it enforces, and learning proposes rather than acts.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap-narrow">
+    <h2>Engineering decisions worth attention</h2>
+
+    <figure class="figure">
+      <img src="/assets/img/tacit-frame.png" alt="A turn streaming in the running Tacit interface" loading="lazy">
+      <figcaption>A turn streaming in the running interface. The motion is a 4.6 MB gif in the repository; a scripted replay runs in the <a href="https://sebsilent.github.io/Tacit/demo.html">live demo</a>.</figcaption>
+    </figure>
+
+    <h3>The fixed cost of a turn is a measured property, not a footnote</h3>
+    <p>The standing prompt is 1,266 characters, and the test suite pins that exact number. Add the tool schemas the profile offers and Tacit quotes the whole preamble per turn: about <strong>~841 tokens on Minimal</strong> (7 tools) and <strong>~2,304 on Default</strong> (22 tools). The figures are computed from the live configuration each time they are displayed, not typed into a table, and without an exact tokenizer installed they are labelled as estimates: the accounting module rounds characters up at 4 per token and says so in the interface.</p>
+    <p>Why does this matter? On an 8K model, 2,304 tokens of preamble is a quarter of the window before any work starts. A harness that never states its fixed cost leaves that trade hidden; Tacit makes it the first number you see and gives you the profile as the control.</p>
+
+    <div class="scope">
+      <p><b>Scope</b> A comparison against other harnesses on the same seven capabilities (read, write, edit, shell, grep, list, glob) is published in the repository with its methodology: characters divided by four, the heuristic Tacit itself uses when no tokenizer is installed. A smaller preamble is not a lower bill and not a higher solve rate; it is the term a person can control.</p>
+    </div>
+
+    <h3>A turn is a subprocess, so stop means stop</h3>
+    <p>Python cannot kill a thread. Tacit gives each turn a fresh worker subprocess and stops it in two stages: a cooperative cancel that closes the model stream and kills the turn's shell trees, then a process-tree kill after a grace period. Sessions are keyed by id, so a busy session refuses a second prompt from any window, and an abort cannot cross a session boundary.</p>
+
+    <h3>Capability schemas load on first use</h3>
+    <p>Skills and knowledge are listed by name and fetched only when asked. An MCP server's tool descriptions stay out of the prompt until activated; with no server configured even the helper schemas are withdrawn. A server that exposes fifty tools costs nothing until one is used, which is the difference between MCP being practical and MCP being a prompt tax.</p>
+
+    <h3>Compaction against a fixed reserve</h3>
+    <p>Compaction fires at the model's window minus about 33,000 tokens, because the room the next turn needs is roughly constant. The tail is kept by token budget, bulky tool output is cleared before the summariser sees it, a failed summary still leaves a deterministic digest, and the standing prompt and the active task are pinned against elision.</p>
+
+    <h3>The provider decides the caching strategy</h3>
+    <p>An agent loop re-sends its transcript every step, so cache behaviour dominates long sessions. Anthropic endpoints get native cache breakpoints on tools, system and the last message; OpenRouter gets one breakpoint on the system block; any other OpenAI-compatible server gets nothing added, because a server that has never seen <code>cache_control</code> may reject the body outright (a rejection is retried once without the markers before anything streams). One measured run on an OpenAI-compatible endpoint reported <strong>71.1%</strong> of prompt tokens served from cache.</p>
+
+    <h3>Honest sandbox reporting</h3>
+    <p>A command either runs under the backend you chose or it does not run; nothing is silently downgraded. On Linux <code>tacit-micro</code> uses bubblewrap; on macOS, <code>sandbox-exec</code>; the opt-in container backend adds a network namespace, project bind, private <code>/tmp</code>, resource ceilings and a PID limit wherever Docker or Podman exists. On Windows the base OS has no isolation primitive, and the result says exactly that instead of implying walls that are not there.</p>
+
+    <h3>Learning proposes; a person disposes</h3>
+    <p>Learning extracts a rule candidate only when something specific triggered it, records the triggering sentence, and files a proposal. The proposal never activates by itself. Undo follows the same philosophy: a snapshot is taken once per turn before the first change, and the model is never offered the restore tool, because a model that can rewind its own work can hide what it just did.</p>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap-narrow">
+    <h2>Evaluation</h2>
+    <p>The test suite runs fully offline: no network, no real model, no container daemon, no benchmark runner. Several files guard architecture rather than features, and one of them, <code>test_claims.py</code>, enforces each behaviour the README claims, including running the agent loop end to end.</p>
+    <p>The documentation is itself a specification, checked like code: every <code>path:line</code> citation in the docs must point at a real non-blank line, every <code>TACIT_*</code> name must be read from the environment somewhere in the source, and the prose has an executable denylist (no em dashes, no hollow adjectives, no throat-clearing openers). If you cannot point at the line, you do not write the sentence.</p>
+
+    <h3>OpenBench, live runs</h3>
+    <p>Tacit was run through OpenBench, the community benchmark runner, with its checkers untouched: one model (GLM 5.2 on an fp8 endpoint), three tasks, three trials each, both operating systems, tokens counted as uncached input plus output.</p>
+    <table class="cost-table" style="margin:14px 0 20px">
+      <thead><tr><th scope="col">Platform</th><th scope="col">Profile</th><th scope="col">Solved</th><th scope="col">Tokens / solve</th></tr></thead>
+      <tbody>
+        <tr><td>Linux</td><td>Default</td><td><b>9/9</b></td><td>156,466</td></tr>
+        <tr><td>Linux</td><td>Minimal</td><td><b>9/9</b></td><td>133,881</td></tr>
+        <tr><td>Windows</td><td>Default</td><td><b>6/6</b></td><td>106,522</td></tr>
+        <tr><td>Windows</td><td>Minimal</td><td><b>5/6</b></td><td>82,841</td></tr>
+      </tbody>
+    </table>
+    <p>Against the other published arms on the same model and tasks, Tacit's cells also errored least: 0 errored cells against 3-6 in the comparator rows. An errored cell is a run where the arm's own plumbing, not the task, decided the outcome.</p>
+
+    <div class="scope">
+      <p><b>Scope</b> One model, one endpoint, one machine, twenty cells. Three trials per task is enough to expose a plumbing failure and not enough to rank harnesses on a hard task. The Windows Minimal row that lost a cell is printed in the same table as the wins. The README publishes this caveat next to the numbers, and the methodology page shows how each row is audited.</p>
+    </div>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap-narrow">
+    <h2>Limitations, stated plainly</h2>
+    <ul>
+      <li>Token counts are estimates unless <code>tiktoken</code> is installed, and they are marked as such.</li>
+      <li>Windows has no OS-level isolation; the enforced boundary there is the timeout plus the change report.</li>
+      <li>Container isolation requires a runtime you install yourself, checked by hand rather than a shipped test.</li>
+      <li>Retrieval is keyword-only, cache breakpoints on Anthropic cover the stable prefix and last message, and there are no formal releases: the default branch is the product.</li>
+    </ul>
+    <p>These are written into the README next to the feature list rather than collected elsewhere. That is the house style.</p>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap-narrow">
+    <h2>Inspect it</h2>
+    <p>The full documentation covers every decision with its citation, and the README states what Tacit is and what it costs. Start here:</p>
+    <ul>
+      <li><a href="https://github.com/SebSilent/Tacit">github.com/SebSilent/Tacit</a> · source and README</li>
+      <li><a href="https://sebsilent.github.io/Tacit/architecture.html">Architecture</a> · the loop, the worker, the session model</li>
+      <li><a href="https://sebsilent.github.io/Tacit/cost-and-profiles.html">Cost and profiles</a> · where the 841 and 2,304 numbers come from</li>
+      <li><a href="https://sebsilent.github.io/Tacit/isolation-and-audit.html">Isolation and audit</a> · sandbox backends and the append-only log</li>
+      <li><a href="https://sebsilent.github.io/Tacit/testing-and-benchmarks.html">Testing and benchmarks</a> · the OpenBench methodology</li>
+    </ul>
+  </div>
+</section>
+
+<div class="wrap case-foot">
+  <a href="/#work">← Selected work</a>
+  <div class="prev-next">
+    <span style="color:var(--fadetext)">01 / 03</span>
+    <a href="/work/bonsai-harness/">Next: Bonsai Harness →</a>
+  </div>
+</div>
+
+<footer><div class="wrap foot-inner"><span>Sebastián</span><span>Santiago, CL · UTC-3</span><span><a href="mailto:ssilent@protonmail.com">ssilent@protonmail.com</a></span></div></footer>
+
+</body>
+</html>

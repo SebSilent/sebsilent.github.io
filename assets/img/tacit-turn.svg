@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-label="One Tacit turn: standing prompt and tool schemas assembled per profile, executed in a killable worker subprocess, two-stage stop, fixed reserve compaction, append-only audit">
+  <rect x="0" y="0" width="760" height="400" fill="#12171a"/>
+  <defs>
+    <marker id="arr2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#58b7ab"/>
+    </marker>
+    <style>
+      .t  { font: 500 12.5px ui-monospace, Menlo, Consolas, monospace; fill: #e6ecea; letter-spacing: .08em; }
+      .d  { font: 11.5px ui-monospace, Menlo, Consolas, monospace; fill: #9fb0ac; }
+      .m  { font: 11px ui-monospace, Menlo, Consolas, monospace; fill: #66766f; }
+      .box{ fill: #182124; stroke: rgba(220,232,230,.22); }
+      .ln { stroke: #58b7ab; stroke-width: 1.4; fill: none; }
+    </style>
+  </defs>
+
+  <!-- assemble -->
+  <rect x="18" y="34" width="322" height="128" rx="4" class="box"/>
+  <text x="34" y="60" class="t">ASSEMBLED PER TURN</text>
+  <line x1="34" y1="72" x2="324" y2="72" stroke="rgba(220,232,230,.12)"/>
+  <text x="34" y="94" class="d">1266 chars standing prompt (pinned by a test)</text>
+  <text x="34" y="118" class="d">tool schemas only for the active profile</text>
+  <text x="34" y="142" class="d">~841 tok Minimal (7 tools) · ~2304 Default (22)</text>
+
+  <!-- lazy note -->
+  <rect x="18" y="186" width="322" height="98" rx="4" fill="rgba(88,183,171,.07)" stroke="rgba(88,183,171,.28)"/>
+  <text x="34" y="212" class="d">skills and MCP tools listed by name,</text>
+  <text x="34" y="230" class="d">schemas joined on first use:</text>
+  <text x="34" y="252" class="d">a 50-tool server costs nothing until one is used</text>
+
+  <!-- worker -->
+  <rect x="410" y="34" width="332" height="128" rx="4" class="box" stroke="rgba(88,183,171,.34)"/>
+  <text x="426" y="60" class="t" fill="#7fd4c9">TURN WORKER</text>
+  <line x1="426" y1="72" x2="726" y2="72" stroke="rgba(88,183,171,.22)"/>
+  <text x="426" y="94" class="d">one subprocess per turn; sessions keyed by id</text>
+  <text x="426" y="118" class="d">stop = cooperative cancel, then tree kill</text>
+  <text x="426" y="142" class="d">a busy session refuses a second prompt</text>
+  <line x1="346" y1="98" x2="404" y2="98" class="ln" marker-end="url(#arr2)"/>
+
+  <!-- provider -->
+  <rect x="410" y="186" width="332" height="98" rx="4" class="box"/>
+  <text x="426" y="212" class="d">provider you configured, and nothing else</text>
+  <text x="426" y="236" class="d">Anthropic breakpoints / OpenRouter system /</text>
+  <text x="426" y="254" class="d">plain OpenAI servers get nothing added</text>
+  <line x1="576" y1="166" x2="576" y2="180" class="ln" marker-end="url(#arr2)"/>
+
+  <!-- compaction -->
+  <rect x="18" y="306" width="724" height="76" rx="4" class="box"/>
+  <text x="34" y="332" class="d">compaction fires at window - ~33,000 reserve · tail kept by token budget · bulky tool output dropped first</text>
+  <text x="34" y="354" class="d">summary failure still yields a deterministic digest · standing prompt and pinned task never elided</text>
+  <text x="610" y="332" class="m" text-anchor="end">append-only ~/.tacit/audit.jsonl</text>
+  <text x="610" y="354" class="m" text-anchor="end">credentials masked at any depth</text>
+  <line x1="576" y1="286" x2="576" y2="300" class="ln" marker-end="url(#arr2)"/>
+  <line x1="180" y1="286" x2="180" y2="300" class="ln" marker-end="url(#arr2)"/>
+</svg>

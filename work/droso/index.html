@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Droso · case study · Sebastián</title>
+<meta name="description" content="Droso is an agent whose decision process runs on a reconstructed Drosophila connectome: sparse Kenyon-cell encoding, winner-take-all output pools, dopaminergic three-factor plasticity, and evidence-gated language organs.">
+<link rel="canonical" href="https://sebsilent.github.io/work/droso/">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Droso · an agent on a fly connectome">
+<meta property="og:description" content="A firing-rate simulation over the BANC v888 connectome substrate (12,867 neurons, 173,294 synapses) with organs for language, memory, reasoning and program synthesis, measured on held-out scripts and guard invariants.">
+<meta property="og:url" content="https://sebsilent.github.io/work/droso/">
+<meta property="og:image" content="https://sebsilent.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0d1112">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="mark" href="/"><span class="mark-box" aria-hidden="true">S</span><span>Sebastián</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/" aria-current="page">Work</a>
+      <a href="/about/">About</a>
+      <a href="/#contact">Contact</a>
+      <a class="nav-gh" href="https://github.com/SebSilent" aria-label="GitHub profile"><svg width="19" height="19" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<section class="case-hero">
+  <div class="wrap">
+    <p class="kicker">Case study 03 · Continual-learning research · Python · research, not product</p>
+    <h1>Droso: an agent whose decisions run on a fly connectome</h1>
+    <p class="standfirst">A firing-rate simulation over a reconstructed section of the Drosophila brain and nerve cord (BANC v888). Language, memory, planning and program synthesis are organs on that substrate, each with its own state, updated by the agent's own activity as it runs. This page is a case study; the honest experimental record lives in the repo.</p>
+    <div class="case-meta">
+      <a href="https://github.com/SebSilent/Droso">Source: SebSilent/Droso</a>
+      <a href="https://sebsilent.github.io/Droso/">Project notes</a>
+      <a href="https://doi.org/10.7910/DVN/7WTH1N">Connectome data: BANC v888</a>
+    </div>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap-narrow">
+    <h2>What this is, exactly</h2>
+    <p>Droso is a research project, and the distinction between what it is and what it is not is part of the design. It is not a biophysical simulation of a fly brain, and it is not a claim of emergent general intelligence. It is a firing-rate simulation over a measured subgraph of the real connectome, with an agent loop, a language organ, memory, and a reasoning harness built on top, where learning happens through a three-factor plasticity rule rather than through gradient descent on a network of weights chosen by a human.</p>
+    <p>The substrate is real published data: the BANC v888 reconstruction, carved to a signed core graph of <strong>12,867 neurons and 173,294 synapses</strong>. The counts are asserted by tests, not by prose.</p>
+    <table class="cost-table" style="margin:16px 0">
+      <thead><tr><th scope="col">Component</th><th scope="col">Count</th><th scope="col">Role</th></tr></thead>
+      <tbody>
+        <tr><td><b>Neurons</b></td><td>12,867</td><td>nodes of the signed core graph</td></tr>
+        <tr><td><b>Synapses</b></td><td>173,294</td><td>signed connections</td></tr>
+        <tr><td><b>Kenyon cells</b></td><td>4,419</td><td>sparse k-of-n encoding of input</td></tr>
+        <tr><td><b>MBONs</b></td><td>85, in 12 pools</td><td>winner-take-all decision output</td></tr>
+        <tr><td><b>Dopaminergic neurons</b></td><td>83</td><td>the plasticity (reward) signal</td></tr>
+        <tr><td><b>Projection neurons</b></td><td>382</td><td>sensory input path</td></tr>
+      </tbody>
+    </table>
+    <p>More than 20,000 plastic synapse weights accumulate per running instance, on top of the static graph. The plasticity rule is three-factor: eligibility traces what was active in a decision, dopamine scores its outcome, and timing gates the write.</p>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap">
+    <h2>Decision and learning cycle</h2>
+    <figure class="figure">
+      <img src="/assets/img/droso-cycle.svg" alt="Diagram of the Droso decision and learning cycle over the connectome substrate">
+      <figcaption>Percept to synaptic write. The organs at the bottom are the parts a conventional agent would call the loop; every attempt below them still passes through the connectome so the eligibility trace the learning rule requires actually exists.</figcaption>
+    </figure>
+    <div class="about-cols" style="margin-top:30px">
+      <div>
+        <p style="font-size:15px">Input text is hashed deterministically (blake2b) into a sparse pattern over the Kenyon-cell population. Activity spreads through the current synaptic weights. The 85 mushroom body output neurons vote winner-take-all across their 12 pools, modulated by the goal the agent currently holds. The dopaminergic population fires according to the outcome, and the three-factor rule updates exactly the synapses that were active in the decision.</p>
+      </div>
+      <div>
+        <p style="font-size:15px">The organs on top: a language organ holding word meaning in a semantic association matrix updated by Hebbian learning, a sequence organ that produces output word by word, a goal organ on the same neuron class as sensory input (decay half-life of 180 seconds), a two-tier reasoning harness, and a program synthesiser with typed holes. Role recovery, deciding who did what to what in a recalled sentence, is measurably more reliable for memories formed from actions the agent took than from text it read.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap-narrow">
+    <h2>Engineering decisions worth attention</h2>
+
+    <h3>Evidence, not assertion, promotes a procedure</h3>
+    <p>Candidate procedures, including answers received from the external language model, are promoted to trusted state only through a weighted evidence gate: code lines actually executed by a passing test carry the most weight, a task's own assertions accepting the candidate carries the same, running without being exercised carries little, and compiling or parsing carries none. The gate applies to everything, so an external model can contribute facts but cannot skip verification.</p>
+
+    <h3>The external model is a knowledge channel with guardrails</h3>
+    <p>When a candidate needs a fact the local system cannot derive, exactly that gap is sent to an OpenAI-compatible endpoint, calls and outcomes are logged, and local, corpus-assisted and externally-assisted solutions are reported as separate figures. The proportion solved without external help is measured rather than estimated, and the held-out headline above is the organ-only figure.</p>
+
+    <h3>Measurement tools cannot write what they measure</h3>
+    <p>Every tool process that scores the agent loads the live state read-only, and the write path refuses writes from any process other than the live house. That policy is the scar of a recorded incident: a measurement tool with unrestricted write access overwrote the accumulated memory file, and most of it had to be recovered through a lineage mechanism. The failure and the fix are both documented.</p>
+
+    <h3>The selection harness scores brains, not code cuts</h3>
+    <p>A genome of the scalars the organs already read is applied to a freshly built house per ask, and scored on the frozen 24 plus 18 rewordings. Fitness is a tuple with a hard constraint first: zero frozen passes lost. No weighted sums, no trading a real pass for a paraphrase score.</p>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap-narrow">
+    <h2>Evaluation, including the negative results</h2>
+    <p>The measurement layer is the most honestly developed part of the project, and the numbers below come from artifacts committed with their provenance.</p>
+    <table class="cost-table" style="margin:16px 0">
+      <thead><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead>
+      <tbody>
+        <tr><td>Held-out asks solved organ-only</td><td><b>19 / 24</b></td></tr>
+        <tr><td>Guard scripts (warm / cold)</td><td><b>8 / 8 at 1.00 / 1.00</b>, delta +0.00</td></tr>
+        <tr><td>Test suite (sealed run)</td><td>1,164 passed · exit 0, sealed with git, interpreter and live-state stamps</td></tr>
+        <tr><td>Paraphrase probes</td><td>0 / 14 unseen rewordings</td></tr>
+        <tr><td>Scalar-selection generations</td><td>10 generations, <b>none</b> beat the control genome</td></tr>
+        <tr><td>Composite fitness</td><td>0.6834 at a stated SAN row cap</td></tr>
+      </tbody>
+    </table>
+
+    <p>Three lines in that table deserve more words than the rest.</p>
+    <p><strong>Ten generations of mutation did not beat the control genome, and the instrument measured its own noise floor first.</strong> Generation 0 scored three clones of one genome and found identical failure stages across all three, which is what makes the instrument trustworthy. Then generation after generation either did nothing or lost a guarded invariant, exactly as the guards predicted. One suspected repair turned out to be built for a defect that was mislabelled for ten generations: a failure bucketed as recall was a comprehension failure, and the misclassification was found by instrumenting the tally, not by adding a feature.</p>
+    <p><strong>One repair that worked had to be thrown away, deliberately.</strong> The strongest single result in the project (E23) excluded closed-class question syntax from the coverage denominator and recovered up to five of the nine failing asks; it also broke a guarded invariant, because the guard's correct refusal depends on the denominator being inflated in exactly the way the fix deflates it. The repair works and is undeployable, which is a sharper statement than "nothing was found", and it is the kind of result that only exists if you refuse to hide the guard.</p>
+    <p><strong>Six levers are now closed with probes, and four refuted repairs are kept in the organ, inert.</strong> Each failed gene stays in the code behind a default-off flag with its refutation recorded beside it. Deleting a refuted result invites someone to retry it in three years; keeping it makes the record part of the build.</p>
+
+    <div class="scope">
+      <p><b>Scope</b> These figures come from snapshot runs at recorded commits, with the file each figure came from listed in the README's snapshot table. The held-out battery is 24 asks designed by the project itself over a narrow language domain, and the paraphrase probes show 0/14, so generalisation beyond taught phrasings is not demonstrated and is stated not to be. Droso is not a finished system; it is an instrument that produces measurable false negatives about its own architecture.</p>
+    </div>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap-narrow">
+    <h2>Limitations and unresolved questions</h2>
+    <ul>
+      <li>The score has not moved off 19/24 organ-only; the coverage-gate boundary is now diagnosed down to individual asks, and the conclusion is that the guard and the failures are jointly unsatisfiable by the current mechanism. The next step needs a way to represent absence, which is pre-registered as a design, not built.</li>
+      <li>One test calls a method that is not defined in the codebase, and whether any live path lets the external model execute actions directly is unresolved; the knowledge channel is text-only today.</li>
+      <li>An earlier population-merge experiment appeared to show a gain from merging independent instances; once the measurement was corrected, the gain did not hold, and the experiment's status is recorded as unresolved rather than re-narrated.</li>
+      <li>Role recovery from read-formed memories is weaker than from action-formed memories, and that asymmetry is reported rather than tuned away.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap-narrow">
+    <h2>Inspect it</h2>
+    <ul>
+      <li><a href="https://github.com/SebSilent/Droso">github.com/SebSilent/Droso</a> · source, tests, tools, evidence files</li>
+      <li><a href="https://sebsilent.github.io/Droso/">Project notes site</a> · the running record of the experiments</li>
+      <li><a href="https://doi.org/10.7910/DVN/7WTH1N">BANC v888</a> · the connectome data this work builds on (CC BY 4.0, cited in the repo)</li>
+      <li><code>docs/evidence/</code> · every experiment E8 through E24, with pre-registrations and refutations</li>
+    </ul>
+  </div>
+</section>
+
+<div class="wrap case-foot">
+  <a href="/work/bonsai-harness/">← Previous: Bonsai Harness</a>
+  <div class="prev-next">
+    <span style="color:var(--fadetext)">03 / 03</span>
+    <a href="/#work">Back to selected work →</a>
+  </div>
+</div>
+
+<footer><div class="wrap foot-inner"><span>Sebastián</span><span>Santiago, CL · UTC-3</span><span><a href="mailto:ssilent@protonmail.com">ssilent@protonmail.com</a></span></div></footer>
+
+</body>
+</html>
