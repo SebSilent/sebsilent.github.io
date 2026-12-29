@@ -1,69 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-label="Bonsai desk compilation cycle: the mind store, the desk compiler, one system row on the wire, and the evidence-resolved commit pipeline back into the store">
-  <rect x="0" y="0" width="760" height="430" fill="#12171a"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-label="Bonsai desk cycle: the mind store and the current percept feed the compiler, which emits one bounded desk on the wire; the model's directives return through the evidence-resolved commit pipeline back into the store">
+  <rect width="760" height="420" fill="#101518"/>
   <defs>
-    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0 L8 4 L0 8 Z" fill="#58b7ab"/>
+    <marker id="bte" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#5cbcaf"/>
+    </marker>
+    <marker id="bgr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#7a8782"/>
     </marker>
     <style>
-      .t  { font: 500 12.5px ui-monospace, Menlo, Consolas, monospace; fill: #e6ecea; letter-spacing: .08em; }
-      .d  { font: 11.5px ui-monospace, Menlo, Consolas, monospace; fill: #9fb0ac; }
-      .m  { font: 11px ui-monospace, Menlo, Consolas, monospace; fill: #66766f; }
-      .box{ fill: #182124; stroke: rgba(220,232,230,.22); }
-      .acc{ fill: #58b7ab; }
-      .ln { stroke: #58b7ab; stroke-width: 1.4; fill: none; }
+      .n  { font: 500 13px ui-monospace, Menlo, Consolas, monospace; fill: #e8eeec; letter-spacing: .1em; }
+      .b  { font: 11px ui-monospace, Menlo, Consolas, monospace; fill: #a3b3af; }
+      .s  { font: 10px ui-monospace, Menlo, Consolas, monospace; fill: #7a8782; letter-spacing: .06em; }
+      .hd { font: 10px ui-monospace, Menlo, Consolas, monospace; fill: #7a8782; letter-spacing: .14em; }
+      .box{ fill: #151d20; stroke: rgba(220,232,230,.2); }
+      .box2{ fill: rgba(92,188,175,.06); stroke: rgba(92,188,175,.35); }
+      .ln { stroke: #5cbcaf; stroke-width: 1.3; fill: none; }
+      .lg { stroke: #7a8782; stroke-width: 1.1; fill: none; }
+      .ld { stroke: #7a8782; stroke-width: 1.1; fill: none; stroke-dasharray: 5 4; }
     </style>
   </defs>
 
-  <!-- A: mind store -->
-  <rect x="18" y="52" width="204" height="176" rx="4" class="box"/>
-  <text x="34" y="78" class="t">.mind STORE</text>
-  <line x1="34" y1="90" x2="206" y2="90" stroke="rgba(220,232,230,.12)"/>
-  <text x="34" y="112" class="d">SQLite index +</text>
-  <text x="34" y="130" class="d">content-addressed blobs</text>
-  <text x="34" y="156" class="d">pins · ledger · memory</text>
-  <text x="34" y="174" class="d">tasks · scratch · searches</text>
-  <text x="34" y="200" class="m">versioned projections,</text>
-  <text x="34" y="216" class="m">immutable events, per mind</text>
+  <text x="20" y="34" class="hd">THE DESK CYCLE · CONTRACT v1.0</text>
+  <text x="740" y="34" text-anchor="end" class="s">teal: execution · grey: persisted state · dashed: conditional</text>
 
-  <!-- B: desk compiler -->
-  <rect x="292" y="30" width="212" height="220" rx="4" class="box" stroke="rgba(88,183,171,.34)"/>
-  <text x="308" y="56" class="t" fill="#7fd4c9">DESK COMPILER</text>
-  <line x1="308" y1="68" x2="488" y2="68" stroke="rgba(88,183,171,.22)"/>
-  <text x="308" y="90" class="d">never accumulates:</text>
-  <text x="308" y="108" class="d">recompiles per turn</text>
-  <text x="308" y="134" class="d">same state + percept =</text>
-  <text x="308" y="152" class="d">byte-identical request</text>
-  <text x="308" y="178" class="d">every section token-</text>
-  <text x="308" y="196" class="d">accounted; overflow is</text>
-  <text x="308" y="214" class="d">refused, not truncated</text>
-  <text x="308" y="240" class="m"> DeskOverflow, not silent cuts</text>
+  <!-- A: mind store -->
+  <rect x="16" y="52" width="212" height="204" rx="2" class="box"/>
+  <rect x="16" y="52" width="213" height="2" fill="#7a8782" fill-opacity=".9"/>
+  <text x="32" y="78" class="n">.MIND STORE</text>
+  <text x="32" y="102" class="b">SQLite index + blobs:</text>
+  <text x="32" y="120" class="b">ledger · pins · memory</text>
+  <text x="32" y="138" class="b">tasks · scratch · searches</text>
+  <text x="32" y="162" class="s">immutable events beside</text>
+  <text x="32" y="178" class="s">versioned projections</text>
+  <text x="32" y="200" class="s">forks = explicit lineage</text>
+  <text x="32" y="222" class="s">survives restart</text>
+
+  <!-- B: compiler -->
+  <rect x="290" y="52" width="212" height="204" rx="2" class="box"/>
+  <rect x="290" y="52" width="213" height="2" fill="#5cbcaf" fill-opacity=".75"/>
+  <text x="306" y="78" class="n">DESK COMPILER</text>
+  <text x="306" y="102" class="b">recompiles, never replays</text>
+  <text x="306" y="120" class="b">same state = same desk</text>
+  <text x="306" y="138" class="b">every section token-</text>
+  <text x="306" y="156" class="b">accounted</text>
+  <text x="306" y="178" class="s">overflow refused, not cut</text>
+  <text x="306" y="196" class="s">unselected memory stays</text>
+  <text x="306" y="212" class="s">addressable: STUB mem:id</text>
 
   <!-- C: one system row -->
-  <rect x="572" y="52" width="170" height="176" rx="4" class="box"/>
-  <text x="588" y="78" class="t">ON THE WIRE</text>
-  <line x1="588" y1="90" x2="726" y2="90" stroke="rgba(220,232,230,.12)"/>
-  <text x="588" y="112" class="d">one system message:</text>
-  <text x="588" y="132" class="d">LEDGER · PINS · MEM</text>
-  <text x="588" y="150" class="d">STUB mem:id row per</text>
-  <text x="588" y="166" class="d">unselected page</text>
-  <text x="588" y="192" class="d">PERCEPT + frozen</text>
-  <text x="588" y="208" class="d">operating contract</text>
-  <text x="588" y="232" class="m">→ 16k-class model</text>
+  <rect x="528" y="52" width="216" height="204" rx="2" class="box2"/>
+  <rect x="528" y="52" width="217" height="2" fill="#5cbcaf" fill-opacity=".75"/>
+  <text x="544" y="78" class="n">ONE SYSTEM ROW</text>
+  <text x="544" y="102" class="b">LEDGER · PINS · MEM</text>
+  <text x="544" y="120" class="b">STUBs · PERCEPT</text>
+  <text x="544" y="138" class="b">frozen operating</text>
+  <text x="544" y="156" class="b">contract</text>
+  <text x="544" y="180" class="s">small model, 16k-class</text>
+  <text x="544" y="196" class="s">window, sees only this</text>
 
-  <!-- arrows A to B, B to C -->
-  <line x1="224" y1="140" x2="286" y2="140" class="ln" marker-end="url(#arr)"/>
-  <line x1="506" y1="140" x2="566" y2="140" class="ln" marker-end="url(#arr)"/>
+  <!-- arrows -->
+  <line x1="230" y1="132" x2="284" y2="132" class="ln" marker-end="url(#bte)"/>
+  <text x="257" y="122" text-anchor="middle" class="s">select</text>
+  <line x1="486" y1="132" x2="524" y2="132" class="ln" marker-end="url(#bte)"/>
+  <text x="505" y="122" text-anchor="middle" class="s">render</text>
 
-  <!-- return path: model output to pipeline -->
-  <path d="M 662 232 L 662 296 L 690 296" class="ln"/>
+  <!-- percept input (conditional-ish: arrives each turn) -->
+  <text x="306" y="288" class="s">CURRENT PERCEPT arrives with the turn</text>
+  <line x1="396" y1="266" x2="396" y2="252" class="ln" marker-end="url(#bte)"/>
 
-  <!-- commit pipeline -->
-  <rect x="46" y="296" width="696" height="86" rx="4" fill="rgba(88,183,171,.08)" stroke="rgba(88,183,171,.34)"/>
-  <text x="64" y="322" class="t" fill="#7fd4c9">EVIDENCE-RESOLVED COMMIT PIPELINE</text>
-  <text x="64" y="348" class="d">FOCUS → page served next turn · SAVE/PIN → typed proposal · DELTA → ops + evidence refs</text>
-  <text x="64" y="368" class="m">strict and tolerant parsers always both run · bounds enforced at parse time · unverified writes stay proposals</text>
+  <!-- commit pipeline band -->
+  <rect x="16" y="316" width="728" height="88" rx="2" class="box2"/>
+  <rect x="16" y="316" width="729" height="2" fill="#7a8782" fill-opacity=".9"/>
+  <text x="32" y="342" class="n" fill="#86dccf">EVIDENCE-RESOLVED COMMIT PIPELINE</text>
+  <text x="32" y="366" class="b">FOCUS serves the page next turn · SAVE/PIN become typed proposals · DELTA = ops + evidence refs</text>
+  <text x="32" y="386" class="s">strict + tolerant parsers both always run · unverified writes stay proposals</text>
 
-  <!-- pipeline back into store -->
-  <path d="M 46 339 L 120 339 L 120 234" class="ln" marker-end="url(#arr)"/>
-  <text x="134" y="252" class="m">verified state lands here</text>
+  <!-- model output flows down into pipeline (grey dashed: conditional - only if directives emitted) -->
+  <path d="M 636 256 L 636 292 L 700 292 L 700 310" class="ld" marker-end="url(#bgr)"/>
+  <text x="498" y="308" class="s">output: [DIRECTIVES] / [DELTA]</text>
+
+  <!-- verified state returns to store -->
+  <path d="M 122 314 L 122 262" class="lg" marker-end="url(#bgr)"/>
+  <text x="134" y="292" class="s">verified state lands only here</text>
 </svg>

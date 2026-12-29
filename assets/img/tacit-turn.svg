@@ -1,54 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-label="One Tacit turn: standing prompt and tool schemas assembled per profile, executed in a killable worker subprocess, two-stage stop, fixed reserve compaction, append-only audit">
-  <rect x="0" y="0" width="760" height="400" fill="#12171a"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 408" role="img" aria-label="One Tacit turn: prompt assembly, killable turn worker, provider call, with compaction and audit trails below">
+  <rect width="760" height="408" fill="#101518"/>
   <defs>
-    <marker id="arr2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0 L8 4 L0 8 Z" fill="#58b7ab"/>
+    <marker id="tte" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#5cbcaf"/>
+    </marker>
+    <marker id="tgr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#7a8782"/>
     </marker>
     <style>
-      .t  { font: 500 12.5px ui-monospace, Menlo, Consolas, monospace; fill: #e6ecea; letter-spacing: .08em; }
-      .d  { font: 11.5px ui-monospace, Menlo, Consolas, monospace; fill: #9fb0ac; }
-      .m  { font: 11px ui-monospace, Menlo, Consolas, monospace; fill: #66766f; }
-      .box{ fill: #182124; stroke: rgba(220,232,230,.22); }
-      .ln { stroke: #58b7ab; stroke-width: 1.4; fill: none; }
+      .n  { font: 500 13px ui-monospace, Menlo, Consolas, monospace; fill: #e8eeec; letter-spacing: .1em; }
+      .a  { font: 500 13px ui-monospace, Menlo, Consolas, monospace; fill: #86dccf; }
+      .b  { font: 11px ui-monospace, Menlo, Consolas, monospace; fill: #a3b3af; }
+      .s  { font: 10px ui-monospace, Menlo, Consolas, monospace; fill: #7a8782; letter-spacing: .06em; }
+      .hd { font: 10px ui-monospace, Menlo, Consolas, monospace; fill: #7a8782; letter-spacing: .14em; }
+      .box{ fill: #151d20; stroke: rgba(220,232,230,.2); }
+      .box2{ fill: rgba(92,188,175,.06); stroke: rgba(92,188,175,.35); }
+      .ln { stroke: #5cbcaf; stroke-width: 1.3; fill: none; }
+      .lg { stroke: #7a8782; stroke-width: 1.1; fill: none; }
     </style>
   </defs>
 
-  <!-- assemble -->
-  <rect x="18" y="34" width="322" height="128" rx="4" class="box"/>
-  <text x="34" y="60" class="t">ASSEMBLED PER TURN</text>
-  <line x1="34" y1="72" x2="324" y2="72" stroke="rgba(220,232,230,.12)"/>
-  <text x="34" y="94" class="d">1266 chars standing prompt (pinned by a test)</text>
-  <text x="34" y="118" class="d">tool schemas only for the active profile</text>
-  <text x="34" y="142" class="d">~841 tok Minimal (7 tools) · ~2304 Default (22)</text>
+  <!-- header -->
+  <text x="20" y="34" class="hd">ONE TURN THROUGH THE HARNESS</text>
+  <text x="740" y="34" text-anchor="end" class="s">teal: execution · grey: records and recovery</text>
 
-  <!-- lazy note -->
-  <rect x="18" y="186" width="322" height="98" rx="4" fill="rgba(88,183,171,.07)" stroke="rgba(88,183,171,.28)"/>
-  <text x="34" y="212" class="d">skills and MCP tools listed by name,</text>
-  <text x="34" y="230" class="d">schemas joined on first use:</text>
-  <text x="34" y="252" class="d">a 50-tool server costs nothing until one is used</text>
+  <!-- A: prompt assembly -->
+  <rect x="16" y="56" width="220" height="152" rx="2" class="box"/>
+  <rect x="16" y="56" width="221" height="2" fill="#5cbcaf" fill-opacity=".75"/>
+  <text x="32" y="82" class="n">ASSEMBLY</text>
+  <text x="32" y="108" class="b">1,266 chars standing</text>
+  <text x="32" y="126" class="b">prompt, pinned by a test</text>
+  <text x="32" y="148" class="b">tool schemas per profile</text>
+  <text x="32" y="170" class="b">skills + MCP joined on</text>
+  <text x="32" y="188" class="b">first use</text>
 
-  <!-- worker -->
-  <rect x="410" y="34" width="332" height="128" rx="4" class="box" stroke="rgba(88,183,171,.34)"/>
-  <text x="426" y="60" class="t" fill="#7fd4c9">TURN WORKER</text>
-  <line x1="426" y1="72" x2="726" y2="72" stroke="rgba(88,183,171,.22)"/>
-  <text x="426" y="94" class="d">one subprocess per turn; sessions keyed by id</text>
-  <text x="426" y="118" class="d">stop = cooperative cancel, then tree kill</text>
-  <text x="426" y="142" class="d">a busy session refuses a second prompt</text>
-  <line x1="346" y1="98" x2="404" y2="98" class="ln" marker-end="url(#arr2)"/>
+  <!-- B: turn worker -->
+  <rect x="272" y="56" width="220" height="152" rx="2" class="box"/>
+  <rect x="272" y="56" width="221" height="2" fill="#5cbcaf" fill-opacity=".75"/>
+  <text x="288" y="82" class="n">TURN WORKER</text>
+  <text x="288" y="108" class="b">one subprocess per turn</text>
+  <text x="288" y="126" class="b">a thread cannot be killed;</text>
+  <text x="288" y="144" class="b">a turn can: cancel first,</text>
+  <text x="288" y="162" class="b">then tree kill</text>
+  <text x="288" y="188" class="a">sessions keyed by id</text>
 
-  <!-- provider -->
-  <rect x="410" y="186" width="332" height="98" rx="4" class="box"/>
-  <text x="426" y="212" class="d">provider you configured, and nothing else</text>
-  <text x="426" y="236" class="d">Anthropic breakpoints / OpenRouter system /</text>
-  <text x="426" y="254" class="d">plain OpenAI servers get nothing added</text>
-  <line x1="576" y1="166" x2="576" y2="180" class="ln" marker-end="url(#arr2)"/>
+  <!-- C: provider -->
+  <rect x="528" y="56" width="216" height="152" rx="2" class="box"/>
+  <rect x="528" y="56" width="217" height="2" fill="#5cbcaf" fill-opacity=".75"/>
+  <text x="544" y="82" class="n">PROVIDER</text>
+  <text x="544" y="108" class="b">your endpoint, nothing else</text>
+  <text x="544" y="126" class="b">cache strategy: Anthropic</text>
+  <text x="544" y="144" class="b">breakpoints, OpenRouter</text>
+  <text x="544" y="162" class="b">system, or nothing added</text>
+  <text x="544" y="188" class="a">71.1% cached, one live run</text>
 
-  <!-- compaction -->
-  <rect x="18" y="306" width="724" height="76" rx="4" class="box"/>
-  <text x="34" y="332" class="d">compaction fires at window - ~33,000 reserve · tail kept by token budget · bulky tool output dropped first</text>
-  <text x="34" y="354" class="d">summary failure still yields a deterministic digest · standing prompt and pinned task never elided</text>
-  <text x="610" y="332" class="m" text-anchor="end">append-only ~/.tacit/audit.jsonl</text>
-  <text x="610" y="354" class="m" text-anchor="end">credentials masked at any depth</text>
-  <line x1="576" y1="286" x2="576" y2="300" class="ln" marker-end="url(#arr2)"/>
-  <line x1="180" y1="286" x2="180" y2="300" class="ln" marker-end="url(#arr2)"/>
+  <!-- arrows between -->
+  <line x1="238" y1="132" x2="266" y2="132" class="ln" marker-end="url(#tte)"/>
+  <line x1="494" y1="132" x2="522" y2="132" class="ln" marker-end="url(#tte)"/>
+
+  <!-- metric strip below the three -->
+  <text x="20" y="232" class="a">fixed cost before your question is read: ~841 tok (Minimal, 7 tools) · ~2,304 (Default, 22)</text>
+
+  <!-- lower band: compaction + audit -->
+  <rect x="16" y="250" width="356" height="142" rx="2" class="box2"/>
+  <text x="32" y="276" class="n" fill="#86dccf">COMPACTION</text>
+  <text x="32" y="300" class="b">fires at the window minus a fixed ~33k</text>
+  <text x="32" y="318" class="b">reserve; tail kept by token budget</text>
+  <text x="32" y="336" class="b">bulky tool output drops before the</text>
+  <text x="32" y="354" class="b">summariser ever sees it</text>
+  <text x="32" y="372" class="b">summary failure still yields a digest</text>
+
+  <rect x="388" y="250" width="356" height="142" rx="2" class="box2"/>
+  <text x="404" y="276" class="n" fill="#86dccf">AUDIT</text>
+  <text x="404" y="300" class="b">append-only ~/.tacit/audit.jsonl</text>
+  <text x="404" y="318" class="b">tool calls, sandbox verdicts, memory</text>
+  <text x="404" y="336" class="b">injections, learning approvals</text>
+  <text x="404" y="354" class="b">credentials masked at any depth</text>
+  <text x="404" y="372" class="b">nothing edited out; clear rotates</text>
+
+  <!-- grey connectors into the band -->
+  <line x1="382" y1="210" x2="382" y2="244" class="lg" marker-end="url(#tgr)"/>
+  <text x="392" y="236" class="s">when the window fills</text>
+  <line x1="636" y1="210" x2="636" y2="244" class="lg" marker-end="url(#tgr)"/>
+  <text x="646" y="236" class="s">every decision</text>
 </svg>

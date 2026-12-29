@@ -1,53 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" role="img" aria-label="System map: Tacit, Bonsai Harness and Droso, each with its mechanism and measured evidence">
-  <rect width="560" height="380" fill="#101518"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-label="Three independent systems and the engineering ground they share: Tacit on the runtime, Bonsai Harness on memory, Droso on continual learning; execution flow, evidence-gated writes, and measured outcomes as the shared ground">
+  <rect width="760" height="300" fill="#101518"/>
   <defs>
-    <marker id="hm-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <marker id="ste" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
       <path d="M0 0 L8 4 L0 8 Z" fill="#5cbcaf"/>
+    </marker>
+    <marker id="sgr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#7a8782"/>
     </marker>
     <style>
       .n  { font: 500 13px ui-monospace, Menlo, Consolas, monospace; fill: #e8eeec; letter-spacing: .1em; }
-      .m  { font: 11px ui-monospace, Menlo, Consolas, monospace; fill: #a3b3af; }
+      .b  { font: 11px ui-monospace, Menlo, Consolas, monospace; fill: #a3b3af; }
       .s  { font: 10px ui-monospace, Menlo, Consolas, monospace; fill: #7a8782; letter-spacing: .06em; }
+      .hd { font: 10px ui-monospace, Menlo, Consolas, monospace; fill: #7a8782; letter-spacing: .14em; }
       .v  { font: 500 15px ui-monospace, Menlo, Consolas, monospace; fill: #86dccf; }
       .box{ fill: #151d20; stroke: rgba(220,232,230,.2); }
-      .ln { stroke: #5cbcaf; stroke-width: 1.2; fill: none; }
-      .rl { stroke: rgba(220,232,230,.14); stroke-width: 1; }
+      .box2{ fill: rgba(92,188,175,.06); stroke: rgba(92,188,175,.35); }
+      .ln { stroke: #5cbcaf; stroke-width: 1.3; fill: none; }
+      .lg { stroke: #7a8782; stroke-width: 1.1; fill: none; }
     </style>
   </defs>
 
-  <!-- rails -->
-  <text x="24" y="30" class="s">SYSTEM</text>
-  <text x="536" y="30" text-anchor="end" class="s">MEASURED</text>
-  <line x1="24" y1="42" x2="536" y2="42" class="rl"/>
+  <text x="20" y="32" class="hd">THREE SYSTEMS, ONE ENGINEERING GROUND</text>
+  <text x="740" y="32" text-anchor="end" class="s">teal: execution · grey: what each contributes back</text>
 
-  <!-- Tacit -->
-  <rect x="24" y="62" width="512" height="82" rx="2" class="box"/>
-  <rect x="24" y="62" width="3" height="82" fill="#5cbcaf"/>
-  <text x="44" y="88" class="n">TACIT</text>
-  <text x="44" y="110" class="m">turn = killable subprocess · prompt = 1,266 chars</text>
-  <text x="44" y="128" class="s">local-first · no telemetry · append-only audit</text>
-  <text x="512" y="96" text-anchor="end" class="v">~841 tok</text>
-  <text x="512" y="116" text-anchor="end" class="s">minimal profile</text>
+  <!-- three independent columns -->
+  <rect x="20" y="52" width="220" height="170" rx="2" class="box"/>
+  <rect x="20" y="52" width="221" height="2" fill="#5cbcaf" fill-opacity=".75"/>
+  <text x="36" y="78" class="n">TACIT</text>
+  <text x="36" y="102" class="s">RUNTIME + EXECUTION</text>
+  <text x="36" y="126" class="b">killable turn subprocesses,</text>
+  <text x="36" y="144" class="b">lazy tool activation,</text>
+  <text x="36" y="162" class="b">honest sandbox reporting</text>
+  <text x="36" y="192" class="v">~841 tok</text>
+  <text x="36" y="210" class="s">turn cost, Minimal profile</text>
 
-  <!-- Bonsai -->
-  <rect x="24" y="162" width="512" height="82" rx="2" class="box"/>
-  <rect x="24" y="162" width="3" height="82" fill="#5cbcaf"/>
-  <text x="44" y="188" class="n">BONSAI HARNESS</text>
-  <text x="44" y="210" class="m">context recompiled per turn, never replayed</text>
-  <text x="44" y="228" class="s">.mind store · frozen desk contract · evidence-gated writes</text>
-  <text x="512" y="196" text-anchor="end" class="v">97 tests</text>
-  <text x="512" y="216" text-anchor="end" class="s">offline, deterministic</text>
+  <rect x="270" y="52" width="220" height="170" rx="2" class="box"/>
+  <rect x="270" y="52" width="221" height="2" fill="#5cbcaf" fill-opacity=".75"/>
+  <text x="286" y="78" class="n">BONSAI HARNESS</text>
+  <text x="286" y="102" class="s">MEMORY + CONTEXT</text>
+  <text x="286" y="126" class="b">compiled desks, frozen</text>
+  <text x="286" y="144" class="b">contract, evidence-gated</text>
+  <text x="286" y="162" class="b">writes</text>
+  <text x="286" y="192" class="v">97 tests</text>
+  <text x="286" y="210" class="s">deterministic, offline</text>
 
-  <!-- Droso -->
-  <rect x="24" y="262" width="512" height="82" rx="2" class="box"/>
-  <rect x="24" y="262" width="3" height="82" fill="#5cbcaf"/>
-  <text x="44" y="288" class="n">DROSO</text>
-  <text x="44" y="310" class="m">decisions on a reconstructed fly connectome</text>
-  <text x="44" y="328" class="s">12,867 neurons · three-factor plasticity · organs</text>
-  <text x="512" y="296" text-anchor="end" class="v">19 / 24</text>
-  <text x="512" y="316" text-anchor="end" class="s">held-out, organ-only</text>
+  <rect x="520" y="52" width="220" height="170" rx="2" class="box"/>
+  <rect x="520" y="52" width="221" height="2" fill="#5cbcaf" fill-opacity=".75"/>
+  <text x="536" y="78" class="n">DROSO</text>
+  <text x="536" y="102" class="s">CONTINUAL LEARNING</text>
+  <text x="536" y="126" class="b">connectome substrate,</text>
+  <text x="536" y="144" class="b">three-factor plasticity,</text>
+  <text x="536" y="162" class="b">measured negatives</text>
+  <text x="536" y="192" class="v">19 / 24</text>
+  <text x="536" y="210" class="s">held-out, organ-only</text>
 
-  <!-- connectors -->
-  <line x1="280" y1="144" x2="280" y2="158" class="ln" marker-end="url(#hm-arr)"/>
-  <line x1="280" y1="244" x2="280" y2="258" class="ln" marker-end="url(#hm-arr)"/>
+  <!-- shared ground band -->
+  <rect x="20" y="238" width="720" height="46" rx="2" class="box2"/>
+  <text x="36" y="264" class="b" fill="#a3b3af">shared ground: <tspan fill="#86dccf">evidence over assertion</tspan> · append-only records · scope printed with every number</text>
+  <text x="36" y="278" class="s">each project stands alone; the ground is the discipline, not a data flow</text>
+
+  <!-- thin neutral connectors: contribution, not data flow -->
+  <line x1="130" y1="226" x2="130" y2="232" class="lg" marker-end="url(#sgr)"/>
+  <line x1="380" y1="226" x2="380" y2="232" class="lg" marker-end="url(#sgr)"/>
+  <line x1="630" y1="226" x2="630" y2="232" class="lg" marker-end="url(#sgr)"/>
 </svg>
