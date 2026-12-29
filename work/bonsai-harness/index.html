@@ -32,11 +32,11 @@
 
 <section class="case-hero">
   <div class="wrap">
-    <p class="kicker">Case study 02 · Agent memory architecture · Python, SQLite, FastAPI</p>
     <h1>Bonsai Harness: context is recompiled, never accumulated</h1>
     <p class="standfirst">A standalone harness for the Bonsai models, small-context engines with a raw window measured in the tens of thousands of tokens. The harness compiles one bounded desk per turn from durable state and the current percept, on a frozen wire contract, instead of replaying the conversation.</p>
     <div class="case-meta">
-      <a href="https://github.com/SebSilent/Bonsai-Harness">Source: SebSilent/Bonsai-Harness</a>
+            <span>Case study 02 · Agent memory architecture · Python, SQLite, FastAPI</span>
+<a href="https://github.com/SebSilent/Bonsai-Harness">Source: SebSilent/Bonsai-Harness</a>
       <span>Frozen desk contract v1.0, canonical hash in code</span>
       <span>MIT license</span>
     </div>
@@ -108,7 +108,7 @@
     <p>The hard observational test in <code>bench/</code> is explicit about the arithmetic it stages: a two-turn brief of about 2,000 tokens, then a flood of forty replies of roughly 22,000 tokens on top, before a build command arrives. On a raw 16k window the palette, the file plan, the retraction and the footer from the brief are all older than the window. The key grades 11 exact details across the files the model then writes, including a supersession that must have landed and a formal code that must outlive the branding. The repo ships the flood tool, both specs, the build prompt, and the key, so the run is repeatable, and the same turn order replayed in the engine's own chat, raw window only, is the control where the brief goes missing.</p>
     <p>The suite that guards the architecture is small and runs in seconds offline: 97 tests pass on the current tree, covering the compiler determinism, the directive grammar, the phase machine, the store's versioning and idempotency, search resumption, parliament honesty rules, and the bench generators.</p>
 
-    <div class="scope">
+    <div class="panel scope">
       <p><b>Scope</b> Bonsai Harness is new and still evolving. The deterministic suites prove the harness properties: paging, persistence, rejection, abstention, resumption. The graded results shipped so far come from bench runs staged by hand against one small local model, not from a published multi-model table, and I will not quote numbers here that the repository cannot reproduce with a command. What is demonstrated is the architecture and its guarantees; universal performance claims are not.</p>
     </div>
 </section>

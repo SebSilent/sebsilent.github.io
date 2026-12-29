@@ -32,11 +32,11 @@
 
 <section class="case-hero">
   <div class="wrap">
-    <p class="kicker">Case study 01 · Coding-agent harness · Python, FastAPI, no build step</p>
     <h1>Tacit: the coding agent you can read</h1>
     <p class="standfirst">A local-first coding agent that runs on your machine, serves plain web pages, sends requests only to the provider you configure, and documents every operating decision with the line of code behind it and a test that enforces it.</p>
     <div class="case-meta">
-      <a href="https://github.com/SebSilent/Tacit">Source: SebSilent/Tacit</a>
+            <span>Case study 01 · Coding-agent harness · Python, FastAPI, no build step</span>
+<a href="https://github.com/SebSilent/Tacit">Source: SebSilent/Tacit</a>
       <a href="https://sebsilent.github.io/Tacit/">Full documentation</a>
       <a href="https://sebsilent.github.io/Tacit/demo.html">Scripted-turn demo</a>
       <span>MIT license</span>
@@ -58,7 +58,7 @@
 <div class="case-content">
 <section class="case-section" id="problem-and-motivation">
 <h2>Problem and motivation</h2>
-    <p>Most coding agents treat the model provider as a black box and the harness around it as an implementation detail. That inverts the reality: the harness is where your money is spent, where your commands run, and where a misbehaving model either gets stopped or does not. If you cannot see the standing prompt, the tool schemas, the sandbox verdict, or the session boundary, you cannot make any of those decisions yourself.</p>
+    <p>Most coding agents treat the model provider as a black box and the harness around it as an implementation detail. That is backwards. The harness is where your money goes and where your commands run, and it decides whether a misbehaving model gets stopped at all. If you cannot see the standing prompt, the tool schemas, the sandbox verdict, or the session boundary, you cannot make those decisions yourself.</p>
     <p>Tacit is the readable kind of coding harness: one Python program serving plain web pages, with no build step, no database, no accounts, and no telemetry. Everything you configure lives in plain files under <code>~/.tacit</code>. The design rule is simple: nothing moves without you, and nothing is hidden. The agent's defaults leave memory, learning, sandboxing, and version control off, and a rule it proposes becomes active only when you approve it.</p>
 </section>
 
@@ -89,7 +89,7 @@
     <p>The standing prompt is 1,266 characters, and the test suite pins that exact number. Add the tool schemas the profile offers and Tacit quotes the whole preamble per turn: about <strong>~841 tokens on Minimal</strong> (7 tools) and <strong>~2,304 on Default</strong> (22 tools). The figures are computed from the live configuration each time they are displayed, not typed into a table, and without an exact tokenizer installed they are labelled as estimates: the accounting module rounds characters up at 4 per token and says so in the interface.</p>
     <p>Why does this matter? On an 8K model, 2,304 tokens of preamble is a quarter of the window before any work starts. A harness that never states its fixed cost leaves that trade hidden; Tacit makes it the first number you see and gives you the profile as the control.</p>
 
-    <div class="scope">
+    <div class="panel scope">
       <p><b>Scope</b> A comparison against other harnesses on the same seven capabilities (read, write, edit, shell, grep, list, glob) is published in the repository with its methodology: characters divided by four, the heuristic Tacit itself uses when no tokenizer is installed. A smaller preamble is not a lower bill and not a higher solve rate; it is the term a person can control.</p>
     </div>
 
@@ -130,7 +130,7 @@
     </table>
     <p>Against the other published arms on the same model and tasks, Tacit's cells also errored least: 0 errored cells against 3-6 in the comparator rows. An errored cell is a run where the arm's own plumbing, not the task, decided the outcome.</p>
 
-    <div class="scope">
+    <div class="panel scope">
       <p><b>Scope</b> One model, one endpoint, one machine, twenty cells. Three trials per task is enough to expose a plumbing failure and not enough to rank harnesses on a hard task. The Windows Minimal row that lost a cell is printed in the same table as the wins. The README publishes this caveat next to the numbers, and the methodology page shows how each row is audited.</p>
     </div>
 </section>

@@ -179,6 +179,16 @@ a:hover { color: #b0ece2; text-decoration: underline; text-underline-offset: 3px
 }
 .hero h1 em { font-style: normal; color: var(--accent-strong); }
 
+.hero-byline {
+	font-family: var(--mono);
+	font-size: 11px;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	color: var(--fadetext);
+	margin: 0 0 26px;
+}
+.hero-byline b { color: var(--accent); font-weight: 500; }
+
 .hero-lede { color: var(--muted); max-width: 56ch; margin: 0 0 36px; font-size: 17px; }
 
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
@@ -258,9 +268,7 @@ a:hover { color: #b0ece2; text-decoration: underline; text-underline-offset: 3px
 	font-family: var(--mono);
 	font-size: 12px;
 	color: var(--fadetext);
-	border: 1px solid var(--line-2);
-	padding: 3px 7px;
-	border-radius: 2px;
+	font-style: normal;
 }
 
 /* ------- work index ------- */
@@ -500,17 +508,16 @@ footer a:hover { color: var(--accent-strong); }
 	line-height: 1.6;
 	background: var(--bg-2);
 	border: 1px solid var(--line);
-	border-left: 2px solid var(--accent-hair);
 	padding: 14px 18px;
 	margin: 20px 0;
 	overflow-x: auto;
 	color: #cfe0dc;
 	white-space: pre;
 }
+.case-code::before { content: ""; }
 
 .scope {
 	border: 1px solid var(--line);
-	border-left: 2px solid var(--accent-hair);
 	background: var(--bg-2);
 	padding: 18px 22px;
 	margin: 24px 0;

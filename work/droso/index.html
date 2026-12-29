@@ -32,11 +32,11 @@
 
 <section class="case-hero">
   <div class="wrap">
-    <p class="kicker">Case study 03 · Continual-learning research · Python · research, not product</p>
     <h1>Droso: an agent whose decisions run on a fly connectome</h1>
     <p class="standfirst">A firing-rate simulation over a reconstructed section of the Drosophila brain and nerve cord (BANC v888). Language, memory, planning and program synthesis are organs on that substrate, each with its own state, updated by the agent's own activity as it runs. This page is a case study; the honest experimental record lives in the repo.</p>
     <div class="case-meta">
-      <a href="https://github.com/SebSilent/Droso">Source: SebSilent/Droso</a>
+            <span>Case study 03 · Continual-learning research · Python · research, not product</span>
+<a href="https://github.com/SebSilent/Droso">Source: SebSilent/Droso</a>
       <a href="https://sebsilent.github.io/Droso/">Project notes</a>
       <a href="https://doi.org/10.7910/DVN/7WTH1N">Connectome data: BANC v888</a>
     </div>
@@ -125,7 +125,7 @@
     <p><strong>One repair that worked had to be thrown away, deliberately.</strong> The strongest single result in the project (E23) excluded closed-class question syntax from the coverage denominator and recovered up to five of the nine failing asks; it also broke a guarded invariant, because the guard's correct refusal depends on the denominator being inflated in exactly the way the fix deflates it. The repair works and is undeployable, which is a sharper statement than "nothing was found", and it is the kind of result that only exists if you refuse to hide the guard.</p>
     <p><strong>Six levers are now closed with probes, and four refuted repairs are kept in the organ, inert.</strong> Each failed gene stays in the code behind a default-off flag with its refutation recorded beside it. Deleting a refuted result invites someone to retry it in three years; keeping it makes the record part of the build.</p>
 
-    <div class="scope">
+    <div class="panel scope">
       <p><b>Scope</b> These figures come from snapshot runs at recorded commits, with the file each figure came from listed in the README's snapshot table. The held-out battery is 24 asks designed by the project itself over a narrow language domain, and the paraphrase probes show 0/14, so generalisation beyond taught phrasings is not demonstrated and is stated not to be. On the test count: the repo's README badge carries an older suite vintage (734 passed), while the current attributable measurement is the sealed manifest committed at <code>experiments/G0-prime/results/suite_manifest.json</code> (1,167 collected, 1,164 passed, 0 failed, 3 skipped, exit 0, recorded 2026-11-03). The battery grows as asks are added; the badge lags the manifest. Droso is not a finished system; it is an instrument that produces measurable false negatives about its own architecture.</p>
     </div>
 </section>
