@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bonsai Harness · case study · Sebastián</title>
 <meta name="description" content="Bonsai Harness compiles bounded artificial context from .mind state: deterministic desks, retrieval, summarization, and 500k-corpus stress results through a 16k model window.">
-<link rel="canonical" href="https://sebsilent.github.io/work/bonsai-harness/">
+<link rel="canonical" href="https://sebsilent.dev/work/bonsai-harness/">
 <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Bonsai Harness · context is never accumulated, it is recompiled">
 <meta property="og:description" content="A compiled artificial-context architecture for small-context models: frozen wire contract, token-accounted desk compiler, .mind retrieval, and 500k-corpus stress results in a 16k window.">
-<meta property="og:url" content="https://sebsilent.github.io/work/bonsai-harness/">
+<meta property="og:url" content="https://sebsilent.dev/work/bonsai-harness/">
 <meta property="og:image" content="https://sebsilent.github.io/assets/img/og.png">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0d1112">
@@ -33,9 +33,9 @@
 <section class="case-hero">
   <div class="wrap">
     <h1>Bonsai Harness: context is recompiled, never accumulated</h1>
-    <p class="standfirst">A standalone harness for the Bonsai models, small-context engines with a raw window measured in the tens of thousands of tokens. The harness compiles one bounded desk per turn from durable `.mind` state and the current percept, on a frozen wire contract, instead of replaying the conversation. It also has an artificial-context path that lets a 16k window answer queries from ~500k-token corpora.</p>
+    <p class="standfirst">A standalone harness for the Bonsai models, small-context engines with a raw window measured in the tens of thousands of tokens. The harness compiles one bounded desk per turn from durable `.mind` state and the current percept, on a frozen wire contract, instead of replaying the conversation. Its artificial-context path lets a 16k window answer queries from ~500k-token corpora.</p>
     <div class="case-meta">
-            <span>Case study 02 · Agent memory architecture · Python, SQLite, FastAPI</span>
+            <span>Case study 02 · Artificial-context architecture · Python, SQLite, FastAPI</span>
 <a href="https://github.com/SebSilent/Bonsai-Harness">Source: SebSilent/Bonsai-Harness</a>
       <a href="https://sebsilent.dev/Bonsai-Harness/">Artificial-context results</a>
       <span>Frozen desk contract v1.0, canonical hash in code</span>
@@ -61,7 +61,7 @@
 <h2>Problem and motivation</h2>
     <p>An agent loop ships its whole transcript to the model on every step, and it ships it to a window the model actually has. For a small-context model that architecture is arithmetic, not opinion: a conversation that exceeds the raw window either loses its old turns or forces a summary pipeline whose summaries are lossy, undocumented state.</p>
     <p>Bonsai Harness rests on one invariant, written at the top of the compiler module: <strong>the context is never accumulated; it is recompiled.</strong> History lives in durable, indexed stores. Each turn, the harness compiles a working desk from that state plus the current percept. The model never sees a transcript; it sees selected, token-accounted state with provenance.</p>
-    <p>This is a separation of three layers, not a claim of infinite memory: persistent knowledge (the <code>.mind</code> store), context compilation (the desk compiler), and immediate working context (the desk the model actually reads).</p>
+    <p>This is a separation of three layers, not a claim of unlimited context: persistent knowledge lives in the <code>.mind</code> store; the desk compiler selects state for the turn; the model reads only the compiled desk.</p>
 </section>
 
 <section class="case-section" id="architecture">
@@ -73,7 +73,7 @@
     <div class="about-cols" style="margin-top:30px">
       <div>
         <h3 style="font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px">The .mind store</h3>
-        <p style="font-size:15px">One mind is one directory: a versioned SQLite database as the authoritative index, content-addressed blobs beside it holding the bytes (raw outputs, KV/soft-page payloads, vector pages). Immutable observations (events, pins, commits, rejected deltas) sit beside versioned projections (ledger, tasks, memory items), so an updated pin is a new row and superseded assertions keep both rows with links. Idempotency comes from unique constraints on stable external ids, and fork/merge lineage is explicit rows, so a fork never touches its parent.</p>
+        <p style="font-size:15px">One mind is one directory: a versioned SQLite database as the authoritative index, content-addressed blobs beside it holding the bytes (raw outputs, KV/soft-page payloads, vector pages). Immutable observations (events, pins, commits, rejected deltas) sit beside versioned projections (ledger, tasks, context items), so an updated pin is a new row and superseded assertions keep both rows with links. Idempotency comes from unique constraints on stable external ids, and fork/merge lineage is explicit rows, so a fork never touches its parent.</p>
       </div>
       <div>
         <h3 style="font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px">The desk compiler</h3>
@@ -88,8 +88,8 @@
     <h3>A frozen wire contract</h3>
     <p>The desk format is a versioned contract with a canonical hash committed in code, a fixed section order (HEADER, OPERATING_CONTRACT, LEDGER, PINS, EXPANDED_MEMORY, PERIPHERY, TOOLS, PERCEPT, SCRATCH), a byte-stable operating contract under 200 words, and one section order change away from being a different protocol. The point is testability: the model side gates on the frozen contract, the harness gates on the same hash, and neither can drift silently.</p>
 
-    <h3>Unselected memory stays addressable</h3>
-    <p>Memory the compiler did not select still appears in the desk as <code>STUB mem:id</code> lines. The model can FOCUS a stub next turn and receive the full page. This one decision is what makes selective compaction safe: context that is left out is addressable, not lost, which is exactly the property an append-only window does not have.</p>
+    <h3>Unselected context stays addressable</h3>
+    <p>State the compiler did not select still appears in the desk as <code>STUB mem:id</code> lines. The model can FOCUS a stub next turn and receive the full page. That makes selective compaction safe: left-out context is addressable, not lost. An append-only window does not have this property.</p>
 
     <h3>Model output is a directive grammar, parsed strictly and tolerantly, both always</h3>
     <p>The model returns typed directives inside fenced blocks: FOCUS, PERIPHERY, DISMISS, SAVE, PIN, ASK (WAKE is capability-gated off in v1, with the contract's refusal reason quoted in code). Parsing is to typed structures, never execution of text; bounds on counts, payloads and vocabularies are enforced at parse time. Every parse runs both a strict and a tolerant counter and logs both. That pairing exists because of a measured finding, recorded in the repo as M-003: the stock model produced protocol-valid replies in 0 of 10 turns, with fine semantic comprehension, and 9 of the 10 failures were unclosed fences. The strict verdict is still the law; the tolerant read tells you what the model meant, which is the difference between a broken protocol and a measurable adaptation surface.</p>
@@ -106,21 +106,21 @@
 
 <section class="case-section" id="evaluation">
 <h2>Evaluation</h2>
-    <p><code>bonsai/bonsai_bench.py</code> builds deterministic case families with exact keys and grading: N1 needle-at-scale (exact facts interleaved through 160 filler turns, graded on recall plus citation), N2 multi-hop (a four-hop chain across distant episodes with distractor chains), N3 state consistency, N7 memory corruption (hallucinated evidence, oversized payloads and stale state, graded on rejection), and N8 adversarial retrieval (near-duplicate entities, superseded temporal state, and an answerable-looking question that must abstain). Four baselines grade against the desk arm: append-only transcript, compact digest, and lexical RAG.</p>
+    <p><code>bonsai/bonsai_bench.py</code> builds deterministic case families with exact keys and grading: N1 needle-at-scale (exact facts interleaved through 160 filler turns, graded on recall plus citation), N2 multi-hop (a four-hop chain across distant episodes with distractor chains), N3 state consistency, N7 corruption (hallucinated evidence, oversized payloads and stale state, graded on rejection), and N8 adversarial retrieval (near-duplicate entities, superseded temporal state, and an answerable-looking question that must abstain). Four baselines grade against the desk arm: append-only transcript, compact digest, and lexical RAG.</p>
     <p>The hard observational test in <code>bench/</code> is explicit about the arithmetic it stages: a two-turn brief of about 2,000 tokens, then a flood of forty replies of roughly 22,000 tokens on top, before a build command arrives. On a raw 16k window the palette, the file plan, the retraction and the footer from the brief are all older than the window. The key grades 11 exact details across the files the model then writes, including a supersession that must have landed and a formal code that must outlive the branding. The repo ships the flood tool, both specs, the build prompt, and the key, so the run is repeatable, and the same turn order replayed in the engine's own chat, raw window only, is the control where the brief goes missing.</p>
     <p>The suite that guards the architecture is small and runs in seconds offline: 146 tests pass on the current tree, covering compiler determinism, directive grammar, phase machine, store versioning and idempotency, search resumption, parliament honesty rules, lazy-grammar transport, artificial-context retrieval, big-prompt routing, and the bench generators.</p>
 
     <div class="panel scope">
-      <p><b>Scope</b> Bonsai Harness is new and still evolving. The deterministic suites prove the harness properties: paging, persistence, rejection, abstention, resumption, and artificial-context routing. The published stress results below come from reproducible repository scripts against the local Bonsai runner; they are not universal multi-model claims. What is demonstrated is that the architecture can make a 16k window operate over ~500k-token corpora, not that every model or corpus will behave identically.</p>
+      <p><b>Scope</b> Bonsai Harness is new and still evolving. The deterministic suites prove paging, persistence, rejection, abstention, resumption, and artificial-context routing. The published stress results come from reproducible repository scripts against the local Bonsai runner; they are not a multi-model benchmark. The architecture makes a 16k window operate over ~500k-token corpora. It does not claim that every model or corpus behaves the same way.</p>
     </div>
 </section>
 
 <section class="case-section" id="artificial-context">
 <h2>Artificial context</h2>
-<p>The long-context mode is not “memory” in the `.md`/`.txt` sense. It is artificial context: SQL/`.mind` events, bounded chunk digests, multi-query retrieval, durable pins, and an evidence-first prompt. The model still has a 16k window; the harness compiles a smaller working context from a much larger corpus.</p>
-<p>The current stress result is concrete: a real repo docs/code corpus of about <strong>592k estimated tokens</strong> was queried through the harness path. Naive 16k truncation failed because the needle was outside the prefix. The artificial-context path retrieved the needle and the live model answered correctly using only <strong>6,154 actual prompt tokens</strong>.</p>
+<p>The long-context mode is artificial context, not “memory” in the `.md`/`.txt` sense. It uses SQL/`.mind` events, bounded chunk digests, multi-query retrieval, durable pins, and an evidence-first prompt. The model still has a 16k window; the harness compiles a smaller working context from a much larger corpus.</p>
+<p>In the published stress run, a real repo docs/code corpus of about <strong>592k estimated tokens</strong> was queried through the harness path. Naive 16k truncation failed because the needle was outside the prefix. The artificial-context path retrieved the needle, and the live model answered correctly using only <strong>6,154 actual prompt tokens</strong>.</p>
 <div class="panel scope">
-<p><b>Published results</b> See <a href="https://sebsilent.dev/Bonsai-Harness/">the Bonsai Harness artificial-context page</a> for the stress matrix, reproduction commands, and machine-readable result hashes.</p>
+<p><b>Published results</b> The <a href="https://sebsilent.dev/Bonsai-Harness/">Bonsai Harness artificial-context page</a> carries the stress matrix, reproduction commands, and machine-readable result hashes.</p>
 </div>
 </section>
 
@@ -131,7 +131,7 @@
       <li>The default decomposition strategies for multi-hop search are hand-provided; model-guided decomposition rides the same state but is not the default path yet.</li>
       <li>Parliament coverage, daemon schedules and desk profiles are tuned for the Bonsai runner on a local endpoint; no other engine has been graded.</li>
       <li>The desk is one system message by design. Long-context models change this trade, and the compiler's refusal behaviour rather than silent truncation is what keeps the harness honest under every window size.</li>
-      <li>For long-context answers, the final prompt path is intentionally lazy-grammar-free. Grammar is only an optional follow-up state extraction step; using it on the final answer can suppress prose and citations.</li>
+      <li>For long-context answers, the final prompt path is intentionally lazy-grammar-free. Grammar is an optional follow-up state extraction step; using it on the final answer can suppress prose and citations.</li>
     </ul>
 </section>
 
@@ -139,7 +139,7 @@
 <h2>Inspect it</h2>
     <ul>
       <li><a href="https://github.com/SebSilent/Bonsai-Harness">github.com/SebSilent/Bonsai-Harness</a> · source, console, bench</li>
-      <li><a href="https://sebsilent.dev/Bonsai-Harness/">sebsilent.dev/Bonsai-Harness</a> · published artificial-context stress results</li>
+      <li><a href="https://sebsilent.dev/Bonsai-Harness/">sebsilent.dev/Bonsai-Harness</a> · artificial-context stress page</li>
       <li><code>bonsai/desk_compiler.py</code> · the invariant and the eight compile rules, in the module docstring</li>
       <li><code>bonsai/long_context.py</code> · artificial-context chunking, retrieval, summarization, fallback, and telemetry</li>
       <li><code>bench/RUN.md</code> and <code>bench/KEY.md</code> · the flood test, its arithmetic, and the 11-point key</li>
