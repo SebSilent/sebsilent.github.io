@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Droso · caso de estudio · Sebastián</title>
+<meta name="description" content="Droso corre las decisiones de un agente como simulación de tasa de disparo sobre el conectoma BANC v888, con órganos gobernados por evidencia.">
+<link rel="canonical" href="https://sebsilent.dev/es/work/droso/">
+<link rel="alternate" hreflang="x-default" href="https://sebsilent.dev/">
+<link rel="alternate" hreflang="en" href="https://sebsilent.dev/en/work/droso/">
+<link rel="alternate" hreflang="zh-CN" href="https://sebsilent.dev/zh-cn/work/droso/">
+<link rel="alternate" hreflang="es" href="https://sebsilent.dev/es/work/droso/">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Droso · caso de estudio · Sebastián">
+<meta property="og:description" content="Droso corre las decisiones de un agente como simulación de tasa de disparo sobre el conectoma BANC v888, con órganos gobernados por evidencia.">
+<meta property="og:url" content="https://sebsilent.dev/es/work/droso/">
+<meta property="og:image" content="https://sebsilent.dev/assets/img/og.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0d1112">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="mark" href="/es/"><span class="mark-box" aria-hidden="true">S</span><span>Sebastián</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/es/" aria-current="page">Proyectos</a>
+      <a href="/es/about/">Perfil</a>
+      <a href="/es/#contact">Contacto</a>
+      
+      
+      
+      <span class="lang-switch" role="group" aria-label="Language"><a href="/en/work/droso/" hreflang="en" lang="en">EN</a><a href="/zh-cn/work/droso/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/es/work/droso/" hreflang="es" lang="es" aria-current="true" class="is-active">ES</a></span>
+      <a class="nav-gh" href="https://github.com/SebSilent" aria-label="GitHub profile"><svg width="19" height="19" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<section class="case-hero">
+  <div class="wrap">
+    <h1>Droso: un agente cuyas decisiones corren sobre un conectoma de mosca</h1>
+    <p class="standfirst">Una simulación de tasa de disparo sobre una sección reconstruida del cerebro y la cuerda nerviosa de Drosophila (BANC v888). Lenguaje, memoria, planificación y síntesis de programas son órganos sobre ese sustrato, cada uno con su estado, actualizados por la actividad del propio agente. Esta página es un caso de estudio; el registro experimental honesto vive en el repo.</p>
+    <div class="case-meta">
+            <span>Caso de estudio 03 · Investigación en aprendizaje continuo · Python · investigación, no producto</span>
+<a href="https://github.com/SebSilent/Droso">Código: SebSilent/Droso</a>
+      <a href="https://sebsilent.github.io/Droso/">Notas del proyecto</a>
+      <a href="https://doi.org/10.7910/DVN/7WTH1N">Datos de conectoma: BANC v888</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+<div class="case-layout">
+<aside class="case-toc" aria-label="Case study sections">
+<div class="toc-head">Contenido</div>
+<a href="#what-this-is-exactly">Qué es, exactamente</a>
+<a href="#decision-and-learning-cycle">Ciclo de decisión y aprendizaje</a>
+<a href="#engineering-decisions-worth-attention">Decisiones de ingeniería que merecen atención</a>
+<a href="#evaluation-including-the-negative-results">Evaluación, incluidos los resultados negativos</a>
+<a href="#limitations-and-unresolved-questions">Limitaciones y preguntas sin resolver</a>
+<a href="#inspect-it">Inspecciónalo</a>
+</aside>
+<div class="case-content">
+<section class="case-section" id="what-this-is-exactly">
+<h2>Qué es, exactamente</h2>
+    <p>Droso es un proyecto de investigación, y la distinción entre lo que es y lo que no es forma parte del diseño. No es una simulación biofísica de un cerebro de mosca, ni una afirmación de inteligencia general emergente. Es una simulación de tasa de disparo sobre un subgrafo medido del conectoma real, con un bucle de agente, un órgano de lenguaje, memoria y un harness de razonamiento encima, donde el aprendizaje ocurre por una regla de plasticidad de tres factores y no por descenso de gradiente sobre una red de pesos elegidos por una persona.</p>
+    <p>El sustrato son datos reales publicados: la reconstrucción BANC v888, tallada a un grafo núcleo con signo de <strong>12.867 neuronas y 173.294 sinapsis</strong>. Los conteos los afirman los tests, no la prosa.</p>
+    <table class="cost-table" style="margin:16px 0">
+      <thead><tr><th scope="col">Componente</th><th scope="col">Cantidad</th><th scope="col">Rol</th></tr></thead>
+      <tbody>
+        <tr><td><b>Neuronas</b></td><td>12,867</td><td>nodos del grafo núcleo con signo</td></tr>
+        <tr><td><b>Sinapsis</b></td><td>173,294</td><td>conexiones con signo</td></tr>
+        <tr><td><b>células de Kenyon</b></td><td>4,419</td><td>codificación dispersa k-de-n de la entrada</td></tr>
+        <tr><td><b>MBON</b></td><td>85, en 12 pools</td><td>salida de decisión winner-take-all</td></tr>
+        <tr><td><b>Neuronas dopaminérgicas</b></td><td>83</td><td>la señal de plasticidad (recompensa)</td></tr>
+        <tr><td><b>Neuronas de proyección</b></td><td>382</td><td>camino de entrada sensorial</td></tr>
+      </tbody>
+    </table>
+    <p>Más de 20.000 pesos sinápticos plásticos se acumulan por instancia corriendo, encima del grafo estático. La regla de plasticidad es de tres factores: la elegibilidad traza qué estuvo activo en una decisión, la dopamina puntúa su resultado, y el temporizado gatea la escritura.</p>
+</section>
+
+<section class="case-section" id="decision-and-learning-cycle">
+<h2>Ciclo de decisión y aprendizaje</h2>
+    <figure class="figure">
+      <img src="/assets/img/droso-cycle.svg" alt="Diagram of the Droso decision and learning cycle over the connectome substrate">
+      <figcaption>Del percept a la escritura sináptica. Los órganos de abajo son lo que un agente convencional llamaría el bucle; cada intento debajo de ellos pasa igual por el conectoma, para que la traza de elegibilidad que la regla de aprendizaje necesita exista de verdad.</figcaption>
+    </figure>
+    <div class="about-cols" style="margin-top:30px">
+      <div>
+        <p style="font-size:15px">El texto de entrada se hashea determinísticamente (blake2b) en un patrón disperso sobre la población de células de Kenyon. La actividad se propaga por los pesos sinápticos actuales. Las 85 neuronas de salida del cuerpo hongoso votan winner-take-all en sus 12 pools, moduladas por la meta que el agente sostiene. La población dopaminérgica dispara según el resultado, y la regla de tres factores actualiza exactamente las sinapsis que estuvieron activas en esa decisión.</p>
+      </div>
+      <div>
+        <p style="font-size:15px">Los órganos de encima: un órgano de lenguaje que guarda el significado de las palabras en una matriz de asociaciones semánticas actualizada por aprendizaje hebbiano, un órgano de secuencia que produce salida palabra por palabra, un órgano de meta sobre la misma clase neuronal que la entrada sensorial (vida media de decaimiento de 180 segundos), un harness de razonamiento de dos niveles y un sintetizador de programas con huecos tipados. La recuperación de roles, decidir quién hizo qué a qué en una frase recordada, es mediblemente más confiable para memorias formadas por acciones del agente que por texto que leyó.</p>
+      </div>
+    </div>
+</section>
+
+<section class="case-section" id="engineering-decisions-worth-attention">
+<h2>Decisiones de ingeniería que merecen atención</h2>
+
+    <h3>La evidencia, no la afirmación, promueve un procedimiento</h3>
+    <p>Los procedimientos candidatos, incluidas las respuestas del modelo de lenguaje externo, sólo ascienden a estado confiable por una puerta de evidencia ponderada: líneas de código ejecutadas de hecho por un test que pasa tienen el mayor peso, que las aserciones de la tarea acepten el candidato pesa igual, correr sin ser ejercitado pesa poco, y compilar o parsear pesa cero. La puerta aplica a todo, así que un modelo externo puede aportar hechos pero no saltearse la verificación.</p>
+
+    <h3>El modelo externo es un canal de conocimiento con barandas</h3>
+    <p>Cuando un candidato necesita un hecho que el sistema local no puede derivar, ese hueco exacto se manda a un endpoint compatible con OpenAI, las llamadas y resultados se registran, y las soluciones locales, asistidas por corpus y asistidas externamente se reportan por separado. La proporción resuelta sin ayuda externa está medida y no estimada, y el titular de arriba del held-out es la cifra sólo con órganos.</p>
+
+    <h3>Las herramientas de medición no pueden escribir lo que miden</h3>
+    <p>Cada proceso de herramienta que puntúa al agente carga el estado vivo en sólo lectura, y la ruta de escritura rechaza escrituras de cualquier proceso que no sea la house activa. Esa política es la cicatriz de un incidente registrado: una herramienta de medición con acceso de escritura irrestricto sobreescribió el archivo de memoria acumulado, y hubo que recuperar la mayor parte mediante un mecanismo de linaje. La falla y la corrección están documentadas.</p>
+
+    <h3>El harness de selección puntúa cerebros, no cortes de código</h3>
+    <p>Un genoma de los escalares que los órganos ya leen se aplica a una house recién construida por pregunta, y se puntúa sobre los 24 congelados más 18 reformulaciones. El fitness es una tupla con una restricción dura primero: cero pases congelados perdidos. Sin sumas ponderadas, sin cambiar un pase real por puntaje de paráfrasis.</p>
+</section>
+
+<section class="case-section" id="evaluation-including-the-negative-results">
+<h2>Evaluación, incluidos los resultados negativos</h2>
+    <p>La capa de medición es la parte más honestamente desarrollada del proyecto, y los números de abajo vienen de artefactos commiteados con su procedencia.</p>
+    <table class="cost-table" style="margin:16px 0">
+      <thead><tr><th scope="col">Medición</th><th scope="col">Valor</th></tr></thead>
+      <tbody>
+        <tr><td>Preguntas held-out resueltas sólo con órganos</td><td><b>19 / 24</b></td></tr>
+        <tr><td>Scripts de guardia (caliente / frío)</td><td><b>8 / 8 at 1.00 / 1.00</b>, delta +0,00</td></tr>
+        <tr><td>Suite de tests (corrida sellada)</td><td><b>1,164 passed, 3 skipped, exit 0</b> · manifiesto sellado de la suite, 2026-11-03, commiteado en el repo</td></tr>
+        <tr><td>Sondas de paráfrasis</td><td>0 / 14 reformulaciones no vistas</td></tr>
+        <tr><td>Generaciones de selección escalar</td><td>10 generaciones, <b>ninguna</b> superó al genoma control</td></tr>
+        <tr><td>Fitness compuesto</td><td>0,6834 con un tope de filas SAN declarado</td></tr>
+      </tbody>
+    </table>
+
+    <p>Tres filas de esa tabla merecen más palabras que el resto.</p>
+    <p><strong>Diez generaciones de mutación no superaron al genoma control, y el instrumento primero midió su propio piso de ruido.</strong> La generación 0 puntuó tres clones de un genoma y encontró etapas de falla idénticas en los tres, y eso es lo que vuelve confiable al instrumento. Después, generación tras generación no hizo nada o perdió una invariant de guardia, justo como las guardias predijeron. Un supuesto arreglo resultó estar construido para un defecto mal etiquetado durante diez generaciones: una falla clasificada como recall era una falla de comprensión, y la mala clasificación se encontró instrumentando el conteo, no agregando una función.</p>
+    <p><strong>Un arreglo que funcionaba tuvo que tirarse, a propósito.</strong> El resultado individual más fuerte del proyecto (E23) excluyó la sintaxis de pregunta de clase cerrada del denominador de cobertura y recuperó hasta cinco de las nueve preguntas fallidas; además rompió una invariant de guardia, porque el rechazo correcto de la guardia depende de que el denominador esté inflado justo de la manera en que el arreglo lo desinfla. El arreglo funciona y es implantable: no. Es una afirmación más filosa que "no se encontró nada", y es el tipo de resultado que sólo existe si te negás a esconder la guardia.</p>
+    <p><strong>Seis palancas quedaron cerradas con sondas, y cuatro arreglos refutados se conservan en el órgano, inertes.</strong> Cada gen fallido queda en el código detrás de una flag apagada por defecto, con su refutación registrada al lado. Borrar un resultado refutado invita a que alguien lo reintente en tres años; conservarlo hace del registro parte de la construcción.</p>
+
+    <div class="panel scope">
+      <p><b>Alcance</b> Estas cifras vienen de corridas snapshot en commits registrados, con el archivo del que salió cada cifra listado en la tabla de snapshots del README. La batería held-out son 24 preguntas diseñadas por el propio proyecto sobre un dominio lingüístico angosto, y las sondas de paráfrasis muestran 0/14, así que la generalización más allá de las frases enseñadas no está demostrada y se declara que no lo está. Sobre el conteo de tests: la insignia del README del repo trae una suite de vintage anterior (734 pasan), mientras que la medición atribuible actual es el manifiesto sellado commiteado en <code>experiments/G0-prime/results/suite_manifest.json</code>  (1.167 recolectados, 1.164 pasan, 0 fallan, 3 omitidos, exit 0, registrado 2026-11-03). La batería crece a medida que se agregan preguntas; la insignia queda atrás del manifiesto. Droso no es un sistema terminado; es un instrumento que produce falsos negativos medibles sobre su propia arquitectura.</p>
+    </div>
+</section>
+
+<section class="case-section" id="limitations-and-unresolved-questions">
+<h2>Limitaciones y preguntas sin resolver</h2>
+    <ul>
+      <li>El puntaje no se movió de 19/24 sólo con órganos; la frontera de la puerta de cobertura está diagnosticada hasta preguntas individuales, y la conclusión es que la guardia y las fallas son conjuntamente insatisfacibles con el mecanismo actual. El próximo paso necesita una forma de representar ausencia, que está pre-registrada como diseño, no construida.</li>
+      <li>Un test llama a un método que no está definido en el codebase, y si algún camino vivo deja ejecutar acciones directamente al modelo externo sigue sin resolver; el canal de conocimiento hoy es sólo texto.</li>
+      <li>Un experimento anterior de fusión de poblaciones parecía mostrar una ganancia al fusionar instancias independientes; corregida la medición, la ganancia no se sostuvo, y el estado del experimento queda registrado como sin resolver en lugar de recontado.</li>
+      <li>La recuperación de roles desde memorias formadas por lectura es más débil que desde memorias formadas por acciones, y esa asimetría se reporta en vez de afinarse hasta desaparecer.</li>
+    </ul>
+</section>
+
+<section class="case-section" id="inspect-it">
+<h2>Inspecciónalo</h2>
+    <ul>
+      <li><a href="https://github.com/SebSilent/Droso">github.com/SebSilent/Droso</a> · código, tests, herramientas, archivos de evidencia</li>
+      <li><a href="https://sebsilent.github.io/Droso/">Sitio de notas del proyecto</a> · el registro corriente de los experimentos</li>
+      <li><a href="https://doi.org/10.7910/DVN/7WTH1N">BANC v888</a> · los datos de conectoma sobre los que se construye (CC BY 4.0, citados en el repo)</li>
+      <li><code>docs/evidence/</code> · cada experimento E8 a E24, con pre-registros y refutaciones</li>
+    </ul>
+</section>
+</div>
+</div>
+</div>
+
+<div class="wrap case-foot">
+  <a href="/es/work/bonsai-harness/">← Anterior: Bonsai Harness</a>
+  <div class="prev-next">
+    <span style="color:var(--fadetext)">03 / 03</span>
+    <a href="/es/#work">Volver a proyectos →</a>
+  </div>
+</div>
+
+<footer><div class="wrap foot-inner"><span>Sebastián</span><span>Santiago, CL · UTC-3</span><span><a href="mailto:ssilent@protonmail.com">ssilent@protonmail.com</a></span></div></footer>
+<script src="/assets/i18n.js" defer></script>
+</body>
+</html>

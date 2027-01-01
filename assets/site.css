@@ -23,9 +23,9 @@
 	--accent-hair: rgba(92, 188, 175, .38);
 	--on-accent: #062019;
 
-	--serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-	--sans: -apple-system, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
-	--mono: ui-monospace, "JetBrains Mono", "SF Mono", "Cascadia Mono", "Fira Mono", Menlo, Consolas, monospace;
+	--serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+	--sans: -apple-system, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+	--mono: ui-monospace, "JetBrains Mono", "SF Mono", "Cascadia Mono", "Fira Mono", Menlo, Consolas, "Sarasa Mono SC", monospace;
 
 	--w: 1180px;
 	--w-narrow: 780px;
@@ -563,4 +563,77 @@ footer a:hover { color: var(--accent-strong); }
 	.metric .value { font-size: 22px; }
 	.section-head { flex-direction: column; gap: 10px; margin-bottom: 36px; }
 	.dossier .status { margin-left: 0; width: 100%; }
+}
+
+/* ------- language switch ------- */
+
+.lang-switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	border: 1px solid var(--line-2);
+	border-radius: 2px;
+	overflow: hidden;
+}
+.lang-switch a {
+	font-family: var(--mono);
+	font-size: 10.5px;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: var(--fadetext);
+	padding: 6px 9px;
+	min-height: 30px;
+	border-right: 1px solid var(--line);
+	line-height: 1.2;
+	display: inline-flex;
+	align-items: center;
+}
+.lang-switch a:last-child { border-right: 0; }
+.lang-switch a:hover { color: var(--text); background: var(--bg-3); text-decoration: none; }
+.lang-switch a.is-active { color: var(--accent-strong); background: var(--accent-dim); }
+.lang-switch a[lang="zh-CN"] { text-transform: none; letter-spacing: .04em; }
+
+.lang-offer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	padding: 10px 20px;
+	background: var(--bg-2);
+	border-bottom: 1px solid var(--line);
+	font-family: var(--mono);
+	font-size: 12px;
+	color: var(--muted);
+}
+.lang-offer b { color: var(--text); font-weight: 500; }
+.lang-offer a { font-size: 12px; }
+.lang-offer button {
+	margin-left: auto;
+	background: none;
+	border: 1px solid var(--line-2);
+	border-radius: 2px;
+	color: var(--fadetext);
+	font-family: var(--mono);
+	font-size: 11px;
+	padding: 3px 9px;
+	cursor: pointer;
+}
+.lang-offer button:hover { color: var(--text); border-color: var(--accent-hair); }
+
+.translation-note { color: var(--fadetext); font-size: 10.5px; letter-spacing: .02em; }
+
+/* CJK rhythm: no letter-spacing, slightly airier leading. */
+html[lang="zh-CN"] body { line-height: 1.75; }
+html[lang="zh-CN"] .kicker,
+html[lang="zh-CN"] .hero-byline,
+html[lang="zh-CN"] .dossier,
+html[lang="zh-CN"] .metric .label,
+html[lang="zh-CN"] .fact-row span.k { letter-spacing: .04em; }
+html[lang="zh-CN"] .hero h1 { letter-spacing: 0; }
+html[lang="zh-CN"] .case-hero h1 { letter-spacing: 0; }
+html[lang="zh-CN"] .section-head h2 { letter-spacing: 0; }
+
+@media (max-width: 640px) {
+	.lang-switch a { padding: 8px 7px; font-size: 10px; min-height: 34px; }
+	.nav { gap: 10px; }
 }

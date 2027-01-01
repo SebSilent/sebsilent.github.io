@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tacit · 案例研究 · Sebastián</title>
+<meta name="description" content="Tacit 是一个本地优先、可审计的编码智能体框架：实测的提示词开销、可终止的回合、惰性工具加载、确定性压缩，以及诚实的沙箱报告。">
+<link rel="canonical" href="https://sebsilent.dev/zh-cn/work/tacit/">
+<link rel="alternate" hreflang="x-default" href="https://sebsilent.dev/">
+<link rel="alternate" hreflang="en" href="https://sebsilent.dev/en/work/tacit/">
+<link rel="alternate" hreflang="zh-CN" href="https://sebsilent.dev/zh-cn/work/tacit/">
+<link rel="alternate" hreflang="es" href="https://sebsilent.dev/es/work/tacit/">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tacit · 案例研究 · Sebastián">
+<meta property="og:description" content="Tacit 是一个本地优先、可审计的编码智能体框架：实测的提示词开销、可终止的回合、惰性工具加载、确定性压缩，以及诚实的沙箱报告。">
+<meta property="og:url" content="https://sebsilent.dev/zh-cn/work/tacit/">
+<meta property="og:image" content="https://sebsilent.dev/assets/img/og.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0d1112">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="mark" href="/zh-cn/"><span class="mark-box" aria-hidden="true">S</span><span>Sebastián</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/zh-cn/" aria-current="page">作品</a>
+      <a href="/zh-cn/about/">关于</a>
+      <a href="/zh-cn/#contact">联系</a>
+      
+      
+      
+      <span class="lang-switch" role="group" aria-label="Language"><a href="/en/work/tacit/" hreflang="en" lang="en">EN</a><a href="/zh-cn/work/tacit/" hreflang="zh-CN" lang="zh-CN" aria-current="true" class="is-active">简体中文</a><a href="/es/work/tacit/" hreflang="es" lang="es">ES</a></span>
+      <a class="nav-gh" href="https://github.com/SebSilent" aria-label="GitHub profile"><svg width="19" height="19" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<section class="case-hero">
+  <div class="wrap">
+    <h1>Tacit：读得懂的编码智能体</h1>
+    <p class="standfirst">一个本地优先的编码智能体，运行在你自己的机器上，提供普通网页，请求只发往你配置的模型服务商，并把每一个运行决策记录到具体的代码行，以及强制执行它的测试。</p>
+    <div class="case-meta">
+            <span>案例研究 01 · 编码智能体框架 · Python、FastAPI、无构建步骤</span>
+<a href="https://github.com/SebSilent/Tacit">源码：SebSilent/Tacit</a>
+      <a href="https://sebsilent.github.io/Tacit/">完整文档</a>
+      <a href="https://sebsilent.github.io/Tacit/demo.html">脚本化回合演示</a>
+      <span>MIT 许可</span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+<div class="case-layout">
+<aside class="case-toc" aria-label="Case study sections">
+<div class="toc-head">目录</div>
+<a href="#problem-and-motivation">问题与动机</a>
+<a href="#architecture">架构</a>
+<a href="#engineering-decisions-worth-attention">值得关注的工程决策</a>
+<a href="#evaluation">评测</a>
+<a href="#limitations-stated-plainly">局限，直说</a>
+<a href="#inspect-it">自己去查</a>
+</aside>
+<div class="case-content">
+<section class="case-section" id="problem-and-motivation">
+<h2>问题与动机</h2>
+    <p>多数编码智能体把模型服务商当黑箱，把围绕它的框架当成实现细节。这搞反了。钱花在框架上，命令跑在框架上，一个失控的模型到底能不能被停下来，也由框架决定。如果你看不见常驻提示词、工具 schema、沙箱判定和会话边界，那这些决定就不是你在做。</p>
+    <p>Tacit 属于读得懂的那类编码框架：一个 Python 程序提供普通网页，没有构建步骤、没有数据库、没有账号、没有遥测。你配置的一切都存放在 <code>~/.tacit</code> 下的普通文件里。设计规则很简单：没有你点头，什么都不动；什么都不藏。默认设置下，记忆、学习、沙箱与版本控制都是关闭的，智能体提出的规则只有在你批准后才生效。</p>
+</section>
+
+<section class="case-section" id="architecture">
+<h2>架构</h2>
+    <figure class="figure">
+      <img src="/assets/img/tacit-turn.svg" alt="Diagram of one Tacit turn: prompt assembly, turn worker subprocess, provider with cache strategy, compaction and audit trail">
+      <figcaption>一次回合，从提示词组装到审计。此图为示意；每个方框都对应 <code>backend/</code>  中的某个模块，文档引用处还带行号。</figcaption>
+    </figure>
+    <p>应用是一个 Python 后端，前端是静态页面。会话持有回合；每个回合跑在自己的 worker 子进程里；模型调用发往配置好的服务商；工具调用在配置档选定的沙箱后端下执行；整条决策轨迹追加写入 <code>audit.jsonl</code>。真正有意思的工程在四条边界上：</p>
+    <ul>
+      <li><strong>回合边界：</strong> 回合是进程而不是线程，所以停止真的会停止。</li>
+      <li><strong>上下文边界：</strong> 提示内容按配置档分配预算，压缩针对模型窗口中一块固定的预留额度运行。</li>
+      <li><strong>工具边界：</strong> 能力集合是显式的，MCP 工具 schema 只在首次使用时才进入提示词。</li>
+      <li><strong>信任边界：</strong> 沙箱报告会写明它强制了什么，学习只提出建议而不采取行动。</li>
+    </ul>
+</section>
+
+<section class="case-section" id="engineering-decisions-worth-attention">
+<h2>值得关注的工程决策</h2>
+
+    <figure class="figure">
+      <img src="/assets/img/tacit-frame.png" alt="A turn streaming in the running Tacit interface" loading="lazy">
+      <figcaption>运行中界面上的回合流。完整动图是仓库里一个 4.6 MB 的 gif；脚本化的回放可以在 <a href="https://sebsilent.github.io/Tacit/demo.html">在线演示</a>.</figcaption>
+    </figure>
+
+    <h3>回合的固定成本是被测量的属性，不是脚注</h3>
+    <p>常驻提示词是 1,266 个字符，测试套件锁定了这个确切数字。再加上该配置档提供的工具 schema，Tacit 会给出每回合完整前言的成本：Minimal  <strong>约 841 个 token</strong> （7 个工具），Default  <strong>约 2,466 个 token</strong> （22 个工具）。这些数字每次显示时都由实际配置计算得出，不是手填进表格；在没有安装精确分词器时会被标注为估算：计量模块按每 token 4 个字符向上取整，并在界面上说明这一点。</p>
+    <p>这为什么重要？在 8K 的模型上，2,466 个 token 的前言意味着还没开工就占掉了四分之一的窗口。从不声明固定成本的框架把这个取舍藏了起来；Tacit 把它做成你看到的第一个数字，并把配置档交给你当作调节旋钮。</p>
+
+    <div class="panel scope">
+      <p><b>适用范围</b> 仓库里发布了一份针对同样七项能力（读、写、编辑、shell、grep、list、glob）的横向比较，并附方法：字符数除以四，也就是 Tacit 在没有分词器时自己用的启发式。更短的前言不等于更低的账单，也不等于更高的解题率；它是人可以控制的那一项。</p>
+    </div>
+
+    <h3>回合是子进程，所以停止就是停止</h3>
+    <p>Python 无法杀死线程。Tacit 给每个回合一个新的 worker 子进程，并分两段停止它：先协作式取消，关闭模型流并杀掉该回合的 shell 进程树；宽限期后再做一次进程树终止。会话以 id 为键，因此繁忙的会话会拒绝来自任何窗口的第二个提示，中止也无法越过会话边界。</p>
+
+    <h3>能力 schema 首次使用才加载</h3>
+    <p>技能与知识只按名字列出，被请求时才取回。MCP 服务器的工具描述在被激活前不进入提示词；没有配置任何服务器时，连辅助工具的 schema 也会被撤下。一个暴露 50 个工具的服务器，在有人用到之前成本为零，这正是 MCP 到底算实用还是算提示词税的区别。</p>
+
+    <h3>针对固定预留额度的压缩</h3>
+    <p>压缩在模型窗口减去约 33,000 token 时触发，因为下一回合需要的空间大致恒定。尾部按 token 预算保留，体积大的工具输出在摘要器看到之前就被清掉，摘要失败仍会留下确定性的摘要件，常驻提示词与当前任务被钉住不被省略。</p>
+
+    <h3>由服务商决定缓存策略</h3>
+    <p>智能体循环每一步都会重发记录，因此长会话里缓存行为决定成本。Anthropic 端点使用原生的 tools、system 与最后一条消息的缓存断点；OpenRouter 在 system 块上加一个断点；其他 OpenAI 兼容服务器则什么都不加，因为从未见过 <code>cache_control</code>  的服务器可能直接拒绝整个请求体（在开始流式输出之前，会去掉标记重试一次）。某次在 OpenAI 兼容端点上的实测报告 <strong>71.1%</strong>  的提示 token 由缓存提供。</p>
+
+    <h3>诚实的沙箱报告</h3>
+    <p>一条命令要么在你选择的后端下运行，要么就不运行；不存在静默降级。Linux 上 <code>tacit-micro</code>  使用 bubblewrap；macOS 上使用 <code>sandbox-exec</code>；可选的容器后端会加上网络命名空间、项目挂载、私有 <code>/tmp</code>、资源上限与 PID 限制，前提是系统里有 Docker 或 Podman。Windows 的基础操作系统没有隔离原语，结果就会照实说明，而不是暗示存在并不存在的墙。</p>
+
+    <h3>学习只提议，人来做决定</h3>
+    <p>只有在被具体内容触发时，学习才会抽取一条规则候选，并记录触发它的那句话，形成一份提案。提案绝不会自己生效。撤销遵循同一思路：每回合在第一次改动之前打一次快照，而模型永远拿不到 restore 工具，因为能回滚自己工作成果的模型，就能把刚做过的事藏起来。</p>
+</section>
+
+<section class="case-section" id="evaluation">
+<h2>评测</h2>
+    <p>测试套件完全离线运行：不联网、不调用真实模型、不需要容器守护进程、不需要基准运行器。有几个文件守的是架构而不是功能，其中 <code>test_claims.py</code> 强制执行 README 声称的每一项行为，包括端到端跑一遍智能体循环。</p>
+    <p>文档本身就是一份规格说明，像代码一样被检查：文档中每个 <code>path:line</code>  引用必须指向真实存在且非空的一行，每个 <code>TACIT_*</code>  必须在源码某处真的从环境里被读取，而文字有一份可执行的黑名单（不用长破折号、不用空洞形容词、不用清嗓子式开场）。指不出那一行，就别写那句话。</p>
+
+    <h3>OpenBench 实测运行</h3>
+    <p>Tacit 通过 OpenBench（社区基准运行器）跑过一轮，其 checker 未做任何改动：一个模型（fp8 端点上的 GLM 5.2）、三个任务、每任务三次、覆盖两个操作系统，token 按未命中缓存的输入加输出计。</p>
+    <table class="cost-table" style="margin:14px 0 20px">
+      <thead><tr><th scope="col">平台</th><th scope="col">配置档</th><th scope="col">解出题数</th><th scope="col">每题 token</th></tr></thead>
+      <tbody>
+        <tr><td>Linux</td><td>Default</td><td><b>9/9</b></td><td>156,466</td></tr>
+        <tr><td>Linux</td><td>Minimal</td><td><b>9/9</b></td><td>133,881</td></tr>
+        <tr><td>Windows</td><td>Default</td><td><b>6/6</b></td><td>106,522</td></tr>
+        <tr><td>Windows</td><td>Minimal</td><td><b>5/6</b></td><td>82,841</td></tr>
+      </tbody>
+    </table>
+    <p>在同一模型、同一任务的其他已公布分支面前，Tacit 的出错格子也最少：0 个，而对照行里是 3 到 6 个。一个出错的格子意味着这一轮的结果是由该分支自己的管道决定的，而不是任务本身。</p>
+
+    <div class="panel scope">
+      <p><b>适用范围</b> 一个模型、一个端点、一台机器、二十个格子。每任务三次足以暴露管道故障，但不足以在难题上给框架排名。丢掉一格的 Windows Minimal 行和那些全胜的行印在同一张表里。README 把这条限制与数字并列发布，方法页说明每一行是如何被审计的。</p>
+    </div>
+</section>
+
+<section class="case-section" id="limitations-stated-plainly">
+<h2>局限，直说</h2>
+    <ul>
+      <li>除非安装了 <code>tiktoken</code> ，否则 token 数只是估算，并且按估算标注。</li>
+      <li>Windows 没有操作系统级隔离，那里真正强制的边界是超时加上变更报告。</li>
+      <li>容器隔离需要你自己安装的运行时，靠手工验证，仓库里没有随附的测试。</li>
+      <li>检索只基于关键词，Anthropic 的缓存断点只覆盖稳定前缀与最后一条消息，也没有正式发布：默认分支就是产品。</li>
+    </ul>
+    <p>这些和特性清单一起写在 README 里，而不是收在别处。这就是本项目的风格。</p>
+</section>
+
+<section class="case-section" id="inspect-it">
+<h2>自己去查</h2>
+    <p>完整文档逐条给出决策及其引用，README 说明 Tacit 是什么、成本多少。从这里开始：</p>
+    <ul>
+      <li><a href="https://github.com/SebSilent/Tacit">github.com/SebSilent/Tacit</a> · 源码与 README</li>
+      <li><a href="https://sebsilent.github.io/Tacit/architecture.html">架构</a> · 循环、worker、会话模型</li>
+      <li><a href="https://sebsilent.github.io/Tacit/cost-and-profiles.html">成本与配置档</a> · 841 与 2,466 这两个数字的来源</li>
+      <li><a href="https://sebsilent.github.io/Tacit/isolation-and-audit.html">隔离与审计</a> · 沙箱后端与只追加日志</li>
+      <li><a href="https://sebsilent.github.io/Tacit/testing-and-benchmarks.html">测试与基准</a> · OpenBench 方法</li>
+    </ul>
+</section>
+</div>
+</div>
+</div>
+
+<div class="wrap case-foot">
+  <a href="/zh-cn/#work">← 精选作品</a>
+  <div class="prev-next">
+    <span style="color:var(--fadetext)">01 / 03</span>
+    <a href="/zh-cn/work/bonsai-harness/">下一篇：Bonsai Harness →</a>
+  </div>
+</div>
+
+<footer><div class="wrap foot-inner">
+    <span class="translation-note">中文内容由翻译工具协助编写。我的主要技术沟通语言是英语。</span><span>Sebastián</span><span>圣地亚哥，智利 · UTC-3</span><span><a href="mailto:ssilent@protonmail.com">ssilent@protonmail.com</a></span></div></footer>
+<script src="/assets/i18n.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonsai Harness · caso de estudio · Sebastián</title>
+<meta name="description" content="Bonsai Harness compila un contexto artificial acotado desde el estado .mind duradero y el percept actual, en vez de reproducir una transcripción.">
+<link rel="canonical" href="https://sebsilent.dev/es/work/bonsai-harness/">
+<link rel="alternate" hreflang="x-default" href="https://sebsilent.dev/">
+<link rel="alternate" hreflang="en" href="https://sebsilent.dev/en/work/bonsai-harness/">
+<link rel="alternate" hreflang="zh-CN" href="https://sebsilent.dev/zh-cn/work/bonsai-harness/">
+<link rel="alternate" hreflang="es" href="https://sebsilent.dev/es/work/bonsai-harness/">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bonsai Harness · caso de estudio · Sebastián">
+<meta property="og:description" content="Bonsai Harness compila un contexto artificial acotado desde el estado .mind duradero y el percept actual, en vez de reproducir una transcripción.">
+<meta property="og:url" content="https://sebsilent.dev/es/work/bonsai-harness/">
+<meta property="og:image" content="https://sebsilent.dev/assets/img/og.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0d1112">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="mark" href="/es/"><span class="mark-box" aria-hidden="true">S</span><span>Sebastián</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/es/" aria-current="page">Proyectos</a>
+      <a href="/es/about/">Perfil</a>
+      <a href="/es/#contact">Contacto</a>
+      
+      
+      
+      <span class="lang-switch" role="group" aria-label="Language"><a href="/en/work/bonsai-harness/" hreflang="en" lang="en">EN</a><a href="/zh-cn/work/bonsai-harness/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/es/work/bonsai-harness/" hreflang="es" lang="es" aria-current="true" class="is-active">ES</a></span>
+      <a class="nav-gh" href="https://github.com/SebSilent" aria-label="GitHub profile"><svg width="19" height="19" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<section class="case-hero">
+  <div class="wrap">
+    <h1>Bonsai Harness: el contexto se recompila, nunca se acumula</h1>
+    <p class="standfirst">Un harness independiente para los modelos Bonsai, motores de contexto corto con ventana bruta de decenas de miles de tokens. El harness compila un desk acotado por turno desde el estado duradero de `.mind` y el percept actual, sobre un contrato de cable congelado, en vez de reproducir la conversación. Su ruta de contexto artificial permite que una ventana de 16k responda consultas de corpora de ~500k tokens.</p>
+    <div class="case-meta">
+            <span>Caso de estudio 02 · Arquitectura de contexto artificial · Python, SQLite, FastAPI</span>
+<a href="https://github.com/SebSilent/Bonsai-Harness">Código: SebSilent/Bonsai-Harness</a>
+      <a href="https://sebsilent.dev/Bonsai-Harness/">Resultados de contexto artificial</a>
+      <span>Contrato de desk congelado v1.0, hash canónico en el código</span>
+      <span>Licencia MIT</span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+<div class="case-layout">
+<aside class="case-toc" aria-label="Case study sections">
+<div class="toc-head">Contenido</div>
+<a href="#problem-and-motivation">Problema y motivación</a>
+<a href="#architecture">Arquitectura</a>
+<a href="#engineering-decisions-worth-attention">Decisiones de ingeniería que merecen atención</a>
+<a href="#evaluation">Evaluación</a>
+<a href="#artificial-context">Contexto artificial</a>
+<a href="#limitations-and-open-questions">Limitaciones y preguntas abiertas</a>
+<a href="#inspect-it">Inspecciónalo</a>
+</aside>
+<div class="case-content">
+<section class="case-section" id="problem-and-motivation">
+<h2>Problema y motivación</h2>
+    <p>Un bucle de agente manda toda su transcripción al modelo en cada paso, y la manda a la ventana que el modelo realmente tiene. Para un modelo de contexto corto eso es aritmética, no opinión: una conversación que excede la ventana bruta pierde los turnos viejos o fuerza una tubería de resúmenes cuyas síntesis son estado con pérdidas y sin documentar.</p>
+    <p>Bonsai Harness se apoya en una invariant, escrita al inicio del módulo compilador: <strong>el contexto nunca se acumula; se recompila.</strong> La historia vive en almacenes duraderos e indexados. Cada turno, el harness compila un desk de trabajo desde ese estado más el percept actual. El modelo nunca ve una transcripción; ve estado seleccionado, contabilizado en tokens y con procedencia.</p>
+    <p>Esto es una separación en tres capas, no una afirmación de contexto ilimitado: el conocimiento persistente vive en el almacén <code>.mind</code> ; el compilador de desks selecciona el estado para el turno; el modelo sólo lee el desk compilado.</p>
+</section>
+
+<section class="case-section" id="architecture">
+<h2>Arquitectura</h2>
+    <figure class="figure">
+      <img src="/assets/img/desk-cycle.svg" alt="Diagram of the desk compilation cycle with the mind store, compiler, wire format and commit pipeline">
+      <figcaption>El ciclo completo. Cada flecha es un camino de código con tests fijos; el lado del commit es el que toca estado duradero.</figcaption>
+    </figure>
+    <div class="about-cols" style="margin-top:30px">
+      <div>
+        <h3 style="font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px">El almacén .mind</h3>
+        <p style="font-size:15px">Un mind es un directorio: una base SQLite versionada como índice autoritativo, con blobs de dirección por contenido al lado que guardan los bytes (salidas crudas, payloads KV/hojas suaves, hojas vectoriales). Las observaciones inmutables (eventos, pins, commits, deltas rechazados) conviven con proyecciones versionadas (ledger, tareas, ítems de contexto), así que un pin actualizado es una fila nueva y una aserción reemplazada conserva ambas filas con enlaces. La idempotencia viene de restricciones de unicidad sobre ids externos estables, y la línea de fork/merge son filas explícitas, así que un fork nunca toca a su padre.</p>
+      </div>
+      <div>
+        <h3 style="font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px">El compilador de desks</h3>
+        <p style="font-size:15px">Compila el desk desde el almacén y el percept. Determinista: misma revisión del mind, mismo percept, misma fase, salida idéntica byte a byte, con recencia ordenada por orden de inserción y nunca por reloj. Cada sección está contabilizada en tokens. Si el desk, los schemas, la salida reservada y el margen de seguridad no entran en la ventana, el compilador lanza <code>DeskOverflow</code>  en vez de mandar lo que no se puede servir. Todo lo descartable (expansiones, stubs de periferia, scratch) se descarta explícitamente y se registra; las filas del ledger, los pins y el percept nunca se cortan en silencio.</p>
+      </div>
+    </div>
+</section>
+
+<section class="case-section" id="engineering-decisions-worth-attention">
+<h2>Decisiones de ingeniería que merecen atención</h2>
+
+    <h3>Un contrato de cable congelado</h3>
+    <p>El formato del desk es un contrato versionado con un hash canónico commiteado en el código, un orden fijo de secciones (HEADER, OPERATING_CONTRACT, LEDGER, PINS, EXPANDED_MEMORY, PERIPHERY, TOOLS, PERCEPT, SCRATCH), un contrato operativo estable byte a byte de menos de 200 palabras, y a un cambio de orden de otra protocol. El punto es testeabilidad: el lado del modelo se gates en el contrato congelado, el harness en el mismo hash, y ninguno puede derivar en silencio.</p>
+
+    <h3>El contexto no seleccionado sigue direccionable</h3>
+    <p>El estado que el compilador no selecciona igual aparece en el desk como <code>STUB mem:id</code> . El modelo puede hacer FOCUS de un stub en el turno siguiente y recibir la página completa. Eso hace segura la compactación selectiva: el contexto dejado afuera es direccionable, no perdido. Una ventana de sólo append no tiene esta propiedad.</p>
+
+    <h3>La salida del modelo es una gramática de directivas, parseada en estricto y tolerante, siempre ambas</h3>
+    <p>El modelo devuelve directivas tipadas dentro de bloques fenced: FOCUS, PERIPHERY, DISMISS, SAVE, PIN, ASK (WAKE está apagada por capacidad en v1, con la razón de rechazo del contrato citada en el código). Parsear produce estructuras tipadas, nunca ejecución de texto; los límites de cantidades, payloads y vocabularios se fuerzan al parsear. Cada parse corre contador estricto y tolerante y registra ambos. Ese par existe por un hallazgo medido, registrado en el repo como M-003: el modelo base produjo respuestas válidas por protocolo en 0 de 10 turnos, con buena comprensión semántica, y 9 de las 10 fallas fueron fences sin cerrar. El veredicto estricto sigue siendo la ley; la lectura tolerante dice qué quiso decir el modelo, que es la diferencia entre un protocolo roto y una superficie de adaptación medible.</p>
+
+    <h3>La autoridad de commit va separada de la de propuesta</h3>
+    <p>Las directivas SAVE y PIN crean propuestas con referencias de evidencia y una revisión base. Una tubería de commit separada, resuelta por evidencia, decide si una propuesta aterriza: se chequea la evidencia, los conflictos reemplazan en vez de pisar, y una propuesta rechazada vuelve al ledger para que el modelo no la repita igual. El contrato operativo lo enuncia como regla: nunca afirmes que una escritura tuvo éxito antes de que el LEDGER lo confirme.</p>
+
+    <h3>Una máquina de fases que no cobra cinco llamadas por trabajo trivial</h3>
+    <p>Los turnos pasan por PERCEIVE, RECALL, DELIBERATE, VERIFY y COMMIT, pero la elección de fase es función determinista del estado de la tarea: evidencia en mano, escrituras sin verificar, deltas aceptados, búsquedas abiertas. Una interacción trivial corre una fase y registra las otras cuatro como saltadas, con motivo. Dos cosas no son saltables: VERIFY cuando se debe verificar, y COMMIT cuando hay deltas aceptados. El estado de la máquina se persiste por tarea, así que la muerte de un proceso reanuda la fase, no abre una conversación nueva.</p>
+
+    <h3>Búsqueda y parlamento sobre el mismo almacén</h3>
+    <p>Las preguntas históricas grandes corren como tareas de búsqueda reanudables y persistidas, con beam, pasos y evidencia acotados; un reinicio continúa la búsqueda en vez de empezarla. El modo parlamento hace fork de sólo lectura del mind para cada worker acotado, agrega un verificador adversario que busca contra-evidencia, y fusiona hallazgos preservando desacuerdos, con cobertura medida en citas de evidencia distintas y no en votos.</p>
+</section>
+
+<section class="case-section" id="evaluation">
+<h2>Evaluación</h2>
+    <p><code>bonsai/bonsai_bench.py</code> construye familias de casos deterministas con claves y puntajes exactos: N1 needle-a-escala (hechos exactos intercalados en 160 turnos de relleno, puntuado en recall más cita), N2 multi-salto (cadena de cuatro saltos entre episodios lejanos con cadenas distractoras), N3 consistencia de estado, N7 corrupción (evidencia alucinada, payloads gigantes y estado rancio, puntuado en rechazo) y N8 recuperación adversaria (entidades casi duplicadas, estado temporal reemplazado y una pregunta que parece respondible pero debe abstenerse). Cuatro líneas base se puntúan contra el brazo desk: transcripción de sólo append, digest compacto y RAG léxico.</p>
+    <p>El test observacional duro de <code>bench/</code>  explicita la aritmética que arma: un brief de dos turnos de unos 2.000 tokens, luego una inundación de cuarenta respuestas de unos 22.000 tokens encima, antes de que llegue la orden de construir. En una ventana bruta de 16k, la paleta, el plan de archivos, la retracción y el footer del brief son todos más viejos que la ventana. La clave puntúa 11 detalles exactos en los archivos que el modelo escribe después, incluida una sustitución que debió aterrizar y un código formal que debe sobrevivir al branding. El repo trae la herramienta de inundación, ambas specs, el prompt de build y la clave, así que la corrida es repetible, y el mismo orden de turnos reproducido en el chat propio del motor, sólo con la ventana bruta, es el control donde el brief desaparece.</p>
+    <p>La suite que cuida la arquitectura es chica y corre en segundos offline: 146 tests pasan en el árbol actual, cubriendo determinismo del compilador, gramática de directivas, máquina de fases, versionado e idempotencia del almacén, reanudación de búsqueda, reglas de honestidad del parlamento, transporte de gramática perezosa, recuperación de contexto artificial, enrutado de prompts grandes y los generadores del bench.</p>
+
+    <div class="panel scope">
+      <p><b>Alcance</b> Bonsai Harness es nuevo y sigue evolucionando. Las suites deterministas prueban paginación, persistencia, rechazo, abstención, reanudación y enrutado de contexto artificial. Los resultados de estrés publicados vienen de scripts reproducibles del repositorio contra el runner Bonsai local; no son un benchmark multi-modelo. La arquitectura hace que una ventana de 16k opere sobre corpora de ~500k tokens. No afirma que todo modelo o corpus se comporte igual.</p>
+    </div>
+</section>
+
+<section class="case-section" id="artificial-context">
+<h2>Contexto artificial</h2>
+<p>El modo de contexto largo es contexto artificial, no “memoria” en el sentido de `.md`/`.txt`. Usa eventos SQL/`.mind`, digests de chunk acotados, recuperación multi-consulta, pins duraderos y un prompt de evidencia primero. El modelo sigue teniendo una ventana de 16k; el harness compila un contexto de trabajo más chico desde un corpus mucho más grande.</p>
+<p>En la corrida de estrés publicada, un corpus real de docs/código de repositorio de unos <strong>592k tokens estimados</strong>  fue consultado por la ruta del harness. El truncado ingenuo de 16k falló porque la needle estaba fuera del prefijo. La ruta de contexto artificial recuperó la needle, y el modelo en vivo respondió bien usando sólo <strong>6.154 tokens reales de prompt</strong>.</p>
+<div class="panel scope">
+<p><b>Resultados publicados</b> La <a href="https://sebsilent.dev/Bonsai-Harness/">página de contexto artificial de Bonsai Harness</a>  trae la matriz de estrés, los comandos de reproducción y hashes de resultados legibles por máquina.</p>
+</div>
+</section>
+
+<section class="case-section" id="limitations-and-open-questions">
+<h2>Limitaciones y preguntas abiertas</h2>
+    <ul>
+      <li>La adherencia al protocolo es la frontera dura: los modelos necesitan el parser tolerante junto al estricto, y la gramática estricta sigue siendo la puerta. La adaptación de modelos chicos al contrato congelado está medida, no resuelta.</li>
+      <li>Las estrategias por defecto de descomposición para búsqueda multi-salto están provistas a mano; la descomposición guiada por el modelo usa el mismo estado pero todavía no es la ruta por defecto.</li>
+      <li>La cobertura del parlamento, las agendas de daemons y los perfiles de desk están ajustados para el runner Bonsai en un endpoint local; ningún otro motor fue puntuado.</li>
+      <li>El desk es un solo mensaje system por diseño. Los modelos de contexto largo cambian este intercambio, y lo que mantiene honesto al harness bajo cualquier tamaño de ventana es que el compilador se niega en vez de truncar en silencio.</li>
+      <li>Para respuestas de contexto largo, la ruta final del prompt es intencionalmente libre de gramática perezosa. La gramática es un paso opcional de extracción de estado posterior; usarla en la respuesta final puede suprimir prosa y citas.</li>
+    </ul>
+</section>
+
+<section class="case-section" id="inspect-it">
+<h2>Inspecciónalo</h2>
+    <ul>
+      <li><a href="https://github.com/SebSilent/Bonsai-Harness">github.com/SebSilent/Bonsai-Harness</a> · código, consola, bench</li>
+      <li><a href="https://sebsilent.dev/Bonsai-Harness/">sebsilent.dev/Bonsai-Harness</a> · página de estrés de contexto artificial</li>
+      <li><code>bonsai/desk_compiler.py</code> · la invariant y las ocho reglas de compilación, en el docstring del módulo</li>
+      <li><code>bonsai/long_context.py</code> · chunking, recuperación, resumen, fallback y telemetría de contexto artificial</li>
+      <li><code>bench/RUN.md</code> y <code>bench/KEY.md</code> · el test de inundación, su aritmética y la clave de 11 puntos</li>
+      <li><code>tests/</code> · 14 archivos, 146 tests, la suite offline no requiere servidor de modelo</li>
+    </ul>
+</section>
+</div>
+</div>
+</div>
+
+<div class="wrap case-foot">
+  <a href="/es/work/tacit/">← Anterior: Tacit</a>
+  <div class="prev-next">
+    <span style="color:var(--fadetext)">02 / 03</span>
+    <a href="/es/work/droso/">Siguiente: Droso →</a>
+  </div>
+</div>
+
+<footer><div class="wrap foot-inner"><span>Sebastián</span><span>Santiago, CL · UTC-3</span><span><a href="mailto:ssilent@protonmail.com">ssilent@protonmail.com</a></span></div></footer>
+<script src="/assets/i18n.js" defer></script>
+</body>
+</html>

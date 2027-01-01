@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonsai Harness · 案例研究 · Sebastián</title>
+<meta name="description" content="Bonsai Harness 从持久的 .mind 状态与当前感知编译出一份有界的人工上下文，而不是重放对话记录。">
+<link rel="canonical" href="https://sebsilent.dev/zh-cn/work/bonsai-harness/">
+<link rel="alternate" hreflang="x-default" href="https://sebsilent.dev/">
+<link rel="alternate" hreflang="en" href="https://sebsilent.dev/en/work/bonsai-harness/">
+<link rel="alternate" hreflang="zh-CN" href="https://sebsilent.dev/zh-cn/work/bonsai-harness/">
+<link rel="alternate" hreflang="es" href="https://sebsilent.dev/es/work/bonsai-harness/">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bonsai Harness · 案例研究 · Sebastián">
+<meta property="og:description" content="Bonsai Harness 从持久的 .mind 状态与当前感知编译出一份有界的人工上下文，而不是重放对话记录。">
+<meta property="og:url" content="https://sebsilent.dev/zh-cn/work/bonsai-harness/">
+<meta property="og:image" content="https://sebsilent.dev/assets/img/og.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0d1112">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="mark" href="/zh-cn/"><span class="mark-box" aria-hidden="true">S</span><span>Sebastián</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/zh-cn/" aria-current="page">作品</a>
+      <a href="/zh-cn/about/">关于</a>
+      <a href="/zh-cn/#contact">联系</a>
+      
+      
+      
+      <span class="lang-switch" role="group" aria-label="Language"><a href="/en/work/bonsai-harness/" hreflang="en" lang="en">EN</a><a href="/zh-cn/work/bonsai-harness/" hreflang="zh-CN" lang="zh-CN" aria-current="true" class="is-active">简体中文</a><a href="/es/work/bonsai-harness/" hreflang="es" lang="es">ES</a></span>
+      <a class="nav-gh" href="https://github.com/SebSilent" aria-label="GitHub profile"><svg width="19" height="19" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<section class="case-hero">
+  <div class="wrap">
+    <h1>Bonsai Harness：上下文是重新编译的，从不累积</h1>
+    <p class="standfirst">面向 Bonsai 模型的独立框架，这类模型的原始窗口只有几万 token。框架不再重放对话，而是每个回合基于冻结的线上契约，从持久的 `.mind` 状态与当前感知编译出一份有界工作台。其人工上下文路径让 16k 窗口能够回答来自约 500k token 语料的提问。</p>
+    <div class="case-meta">
+            <span>案例研究 02 · 人工上下文架构 · Python、SQLite、FastAPI</span>
+<a href="https://github.com/SebSilent/Bonsai-Harness">源码：SebSilent/Bonsai-Harness</a>
+      <a href="https://sebsilent.dev/Bonsai-Harness/">人工上下文结果</a>
+      <span>冻结的工作台契约 v1.0，规范化哈希写进代码</span>
+      <span>MIT 许可</span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+<div class="case-layout">
+<aside class="case-toc" aria-label="Case study sections">
+<div class="toc-head">目录</div>
+<a href="#problem-and-motivation">问题与动机</a>
+<a href="#architecture">架构</a>
+<a href="#engineering-decisions-worth-attention">值得关注的工程决策</a>
+<a href="#evaluation">评测</a>
+<a href="#artificial-context">人工上下文</a>
+<a href="#limitations-and-open-questions">局限与未解问题</a>
+<a href="#inspect-it">自己去查</a>
+</aside>
+<div class="case-content">
+<section class="case-section" id="problem-and-motivation">
+<h2>问题与动机</h2>
+    <p>智能体循环每一步都把整段记录发给模型，而且发的是模型真实拥有的那个窗口。对小上下文模型来说，这是算术问题，不是口味问题：一旦对话超出原始窗口，要么丢掉早期回合，要么被迫走一条摘要管线，而那些摘要是有损的、没有规格说明的状态。</p>
+    <p>Bonsai Harness 建立在一条不变量之上，它写在编译器模块的开头： <strong>上下文从不累积，它被重新编译。</strong> 历史存放在持久、带索引的存储里。每个回合，框架用那份状态加上当前感知编译出一份工作台面。模型从来看不到对话记录，它看到的是被挑选过、逐段计入 token 且带来源的状态。</p>
+    <p>这是三层的分离，不是无限上下文的宣称：持久知识在 <code>.mind</code>  存储里；工作台编译器为本回合挑选状态；模型只读那份编译好的工作台。</p>
+</section>
+
+<section class="case-section" id="architecture">
+<h2>架构</h2>
+    <figure class="figure">
+      <img src="/assets/img/desk-cycle.svg" alt="Diagram of the desk compilation cycle with the mind store, compiler, wire format and commit pipeline">
+      <figcaption>完整循环。每根箭头都是有测试锁定的代码路径；提交那一侧才是接触持久状态的路径。</figcaption>
+    </figure>
+    <div class="about-cols" style="margin-top:30px">
+      <div>
+        <h3 style="font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px">.mind 存储</h3>
+        <p style="font-size:15px">一个 mind 对应一个目录：带版本的 SQLite 数据库作为权威索引，旁边是内容寻址的 blob 存放字节（原始输出、KV/软页负载、向量页）。不可变观测（事件、pin、提交、被拒的 delta）与带版本的投影（账本、任务、上下文条目）并列，因此更新一个 pin 是新的一行，被取代的断言两行都保留并互相链接。幂等性来自对稳定外部 id 的唯一约束，分叉与合并的血统是显式的行，所以分叉永远不会碰到父本。</p>
+      </div>
+      <div>
+        <h3 style="font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px">工作台编译器</h3>
+        <p style="font-size:15px">从存储与感知编译工作台。确定性：同样的 mind 版本、同样的感知、同样的阶段，输出逐字节一致，新近度按插入顺序排序，绝不用挂钟时间。每个段落都计入 token。若工作台、工具 schema、预留输出与安全边际放不进窗口，编译器抛出 <code>DeskOverflow</code> ，而不是发出无法服务的东西。任何可丢弃内容（展开项、边缘存根、草稿）都被显式丢弃并记录；账本条目、pin 与感知绝不会被静默裁掉。</p>
+      </div>
+    </div>
+</section>
+
+<section class="case-section" id="engineering-decisions-worth-attention">
+<h2>值得关注的工程决策</h2>
+
+    <h3>冻结的线上契约</h3>
+    <p>工作台格式是一份带版本的契约：代码里提交了规范化哈希，段落顺序固定（HEADER、OPERATING_CONTRACT、LEDGER、PINS、EXPANDED_MEMORY、PERIPHERY、TOOLS、PERCEPT、SCRATCH），逐字节稳定的操作契约不到 200 词，段落顺序一旦改动就是另一个协议。意义在于可测试：模型侧以冻结契约为门槛，框架侧以同一个哈希为门槛，两边都没法悄悄漂移。</p>
+
+    <h3>未选中的上下文仍可寻址</h3>
+    <p>编译器没有选中的状态，仍以 <code>STUB mem:id</code>  行出现在工作台里。模型可以在下一轮 FOCUS 某个存根，拿到整页。这让选择性压缩变得安全：被留下的上下文是可寻址的，而不是丢失了。只追加的窗口没有这个性质。</p>
+
+    <h3>模型输出是一套指令语法，严格与宽松两种解析永远都跑</h3>
+    <p>模型在围栏块内返回带类型的指令：FOCUS、PERIPHERY、DISMISS、SAVE、PIN、ASK（WAKE 在 v1 中被能力开关关掉，代码里引用了契约给出的拒绝理由）。解析产出的是带类型的结构，绝不执行文本；数量、负载与词表的边界在解析期就强制。每次解析同时跑严格计数与宽松计数，两者都记录。这样成对存在，是因为一个实测发现，仓库里记作 M-003：原始模型 10 次里 0 次给出协议合法的回复，但语义理解没问题，10 次失败里有 9 次是围栏没闭合。严格判定仍然是准绳；宽松读法告诉你模型想表达什么，这正是协议坏掉与存在可度量的适配面之间的区别。</p>
+
+    <h3>提交权与提案权分离</h3>
+    <p>SAVE 与 PIN 指令创建带证据引用与基线版本的提案。是否落库由另一条证据裁决的提交管线决定：证据被检查，冲突走取代而不是覆盖，被拒的提案会回到账本上，以免模型原样重复。操作契约把这条写成规则：在 LEDGER 确认之前，绝不要声称写入成功。</p>
+
+    <h3>阶段状态机拒绝为琐碎工作计费五次调用</h3>
+    <p>回合会经过 PERCEIVE、RECALL、DELIBERATE、VERIFY 与 COMMIT，但阶段选择是任务状态的确定性函数：手上有什么证据、有没有未校验的写入、有没有被接受的 delta、有没有进行中的检索。一次琐碎交互只跑一个阶段，其余四个记为跳过并写明原因。两件事不可跳过：欠下的校验必须 VERIFY，存在已接受的 delta 就必须 COMMIT。状态机按任务持久化，因此进程死掉后是恢复阶段，而不是重开一段对话。</p>
+
+    <h3>检索与议会模式共用同一份存储</h3>
+    <p>涉及大量历史的问题以可恢复、可持久化的检索任务运行，束宽、步数上限与证据上限都有界；重启是继续检索而不是重来。议会模式为每个有界的 worker 只读分叉一份 mind，再加一个搜寻反证的对抗校验者，然后合并结论同时保留分歧，覆盖率以不同的证据引用数衡量，而不是以票数衡量。</p>
+</section>
+
+<section class="case-section" id="evaluation">
+<h2>评测</h2>
+    <p><code>bonsai/bonsai_bench.py</code> 构建确定性的用例族，带精确的键与评分：N1 大规模 needle（精确事实穿插在 160 个填充回合中，按召回加引用评分）、N2 多跳（跨遥远片段的四跳链，含干扰链）、N3 状态一致性、N7 污染（幻觉证据、超大负载与过期状态，按拒绝评分）、N8 对抗检索（近似重复实体、被时间取代的状态，以及一个看似可答但必须弃答的问题）。四条基线与工作台分支一同评分：只追加记录、紧凑摘要，以及词法 RAG。</p>
+    <p>中那个硬性观察测试，把它安排的算术写得很明白： <code>bench/</code> 两回合约 2,000 token 的简报，随后在构建指令到来之前灌入四十条回复、约 22,000 token。在 16k 原始窗口上，简报里的配色、文件规划、撤回声明与页脚全都比窗口更老。答案键按模型随后写出的文件里 11 个精确细节评分，其中包括必须已经生效的取代关系，以及必须比品牌名活得更久的正式编号。仓库把灌水工具、两份规格、构建提示与答案键都提供了，因此这次运行可以重复；把同样的回合顺序在引擎自己的聊天里重放（只有原始窗口），就是那份简报会消失的对照组。</p>
+    <p>守架构的套件不大，离线几秒跑完：当前代码树 146 个测试通过，覆盖编译器确定性、指令语法、阶段状态机、存储版本化与幂等、检索恢复、议会模式的诚实规则、惰性语法传输、人工上下文检索、大提示路由，以及基准生成器。</p>
+
+    <div class="panel scope">
+      <p><b>适用范围</b> Bonsai Harness 还很新，仍在演进。确定性套件证明的是分页、持久化、拒绝、弃答、恢复，以及人工上下文路由。已公布的压力结果来自仓库内可复现的脚本，跑在本地 Bonsai 运行器上；这不是多模型基准。这套架构让 16k 窗口可以工作在约 500k token 的语料之上，但并不声称任何模型或语料都会有同样表现。</p>
+    </div>
+</section>
+
+<section class="case-section" id="artificial-context">
+<h2>人工上下文</h2>
+<p>长上下文模式是人工上下文，不是 `.md`/`.txt` 那种意义上的“记忆”。它使用 SQL/`.mind` 事件、有界的分块摘要、多查询检索、持久 pin，以及证据优先的提示词。模型的窗口仍然是 16k；框架从更大的语料里编译出一份更小的工作上下文。</p>
+<p>在已公布的压力运行中，一个约 <strong>592k 估算 token</strong> 的真实仓库文档与代码语料通过框架路径被提问。朴素的 16k 截断失败了，因为 needle 落在前缀之外。人工上下文路径取回了 needle，在线模型只用 <strong>6,154 个实际提示 token</strong>.</p>
+<div class="panel scope">
+<p><b>已公布结果</b> Bonsai Harness 的 <a href="https://sebsilent.dev/Bonsai-Harness/">人工上下文页面</a>  载有压力矩阵、复现命令，以及机器可读的结果哈希。</p>
+</div>
+</section>
+
+<section class="case-section" id="limitations-and-open-questions">
+<h2>局限与未解问题</h2>
+    <ul>
+      <li>协议遵从是硬边界：模型需要宽松解析器与严格解析器并存，而门槛仍然是严格语法。小模型对冻结契约的适配是被度量着的，尚未被解决。</li>
+      <li>多跳检索的默认分解策略是手工提供的；由模型引导的分解走同一套状态，但还不是默认路径。</li>
+      <li>议会覆盖率、守护进程调度与工作台配置档都是针对本地端点上的 Bonsai 运行器调的；其他引擎尚未做过评分。</li>
+      <li>工作台按设计就是一条 system 消息。长上下文模型会改变这个取舍，而让框架在任何窗口大小下都保持诚实的，是编译器拒绝而非静默截断的行为。</li>
+      <li>在长上下文回答中，最终的提示路径刻意不含惰性语法。语法是一个可选的后续状态抽取步骤；把它用在最终回答上，反而可能压掉正文与引用。</li>
+    </ul>
+</section>
+
+<section class="case-section" id="inspect-it">
+<h2>自己去查</h2>
+    <ul>
+      <li><a href="https://github.com/SebSilent/Bonsai-Harness">github.com/SebSilent/Bonsai-Harness</a> · 源码、控制台、基准</li>
+      <li><a href="https://sebsilent.dev/Bonsai-Harness/">sebsilent.dev/Bonsai-Harness</a> · 人工上下文压力测试页</li>
+      <li><code>bonsai/desk_compiler.py</code> · 模块 docstring 里的不变量与八条编译规则</li>
+      <li><code>bonsai/long_context.py</code> · 人工上下文的分块、检索、摘要、回退与遥测</li>
+      <li><code>bench/RUN.md</code> 与 <code>bench/KEY.md</code> · 灌水测试、它的算术，以及 11 项答案键</li>
+      <li><code>tests/</code> · 14 个文件、146 个测试，离线套件不需要模型服务</li>
+    </ul>
+</section>
+</div>
+</div>
+</div>
+
+<div class="wrap case-foot">
+  <a href="/zh-cn/work/tacit/">← 上一篇：Tacit</a>
+  <div class="prev-next">
+    <span style="color:var(--fadetext)">02 / 03</span>
+    <a href="/zh-cn/work/droso/">下一篇：Droso →</a>
+  </div>
+</div>
+
+<footer><div class="wrap foot-inner">
+    <span class="translation-note">中文内容由翻译工具协助编写。我的主要技术沟通语言是英语。</span><span>Sebastián</span><span>圣地亚哥，智利 · UTC-3</span><span><a href="mailto:ssilent@protonmail.com">ssilent@protonmail.com</a></span></div></footer>
+<script src="/assets/i18n.js" defer></script>
+</body>
+</html>

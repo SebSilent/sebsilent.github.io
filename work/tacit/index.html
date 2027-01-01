@@ -5,13 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tacit · case study · Sebastián</title>
 <meta name="description" content="Tacit is a local-first, auditable coding-agent harness: measured prompt overhead, killable turns, lazy tool activation, deterministic compaction, and honest sandbox reporting.">
-<link rel="canonical" href="https://sebsilent.github.io/work/tacit/">
+<link rel="canonical" href="https://sebsilent.dev/en/work/tacit/">
+<link rel="alternate" hreflang="x-default" href="https://sebsilent.dev/">
+<link rel="alternate" hreflang="en" href="https://sebsilent.dev/en/work/tacit/">
+<link rel="alternate" hreflang="zh-CN" href="https://sebsilent.dev/zh-cn/work/tacit/">
+<link rel="alternate" hreflang="es" href="https://sebsilent.dev/es/work/tacit/">
 <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Tacit · a local-first, auditable coding-agent harness">
-<meta property="og:description" content="The fixed cost of a turn is measured and published: ~841 tokens Minimal, ~2,304 Default. Subprocess turn isolation, lazy MCP activation, compaction against a fixed reserve.">
-<meta property="og:url" content="https://sebsilent.github.io/work/tacit/">
-<meta property="og:image" content="https://sebsilent.github.io/assets/img/og.png">
+<meta property="og:title" content="Tacit · case study · Sebastián">
+<meta property="og:description" content="Tacit is a local-first, auditable coding-agent harness: measured prompt overhead, killable turns, lazy tool activation, deterministic compaction, and honest sandbox reporting.">
+<meta property="og:url" content="https://sebsilent.dev/en/work/tacit/">
+<meta property="og:image" content="https://sebsilent.dev/assets/img/og.png">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0d1112">
 <link rel="stylesheet" href="/assets/site.css">
@@ -25,6 +29,10 @@
       <a href="/" aria-current="page">Work</a>
       <a href="/about/">About</a>
       <a href="/#contact">Contact</a>
+      
+      
+      
+      <span class="lang-switch" role="group" aria-label="Language"><a href="/en/work/tacit/" hreflang="en" lang="en" aria-current="true" class="is-active">EN</a><a href="/zh-cn/work/tacit/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/es/work/tacit/" hreflang="es" lang="es">ES</a></span>
       <a class="nav-gh" href="https://github.com/SebSilent" aria-label="GitHub profile"><svg width="19" height="19" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
     </nav>
   </div>
@@ -86,8 +94,8 @@
     </figure>
 
     <h3>The fixed cost of a turn is a measured property, not a footnote</h3>
-    <p>The standing prompt is 1,266 characters, and the test suite pins that exact number. Add the tool schemas the profile offers and Tacit quotes the whole preamble per turn: about <strong>~841 tokens on Minimal</strong> (7 tools) and <strong>~2,304 on Default</strong> (22 tools). The figures are computed from the live configuration each time they are displayed, not typed into a table, and without an exact tokenizer installed they are labelled as estimates: the accounting module rounds characters up at 4 per token and says so in the interface.</p>
-    <p>Why does this matter? On an 8K model, 2,304 tokens of preamble is a quarter of the window before any work starts. A harness that never states its fixed cost leaves that trade hidden; Tacit makes it the first number you see and gives you the profile as the control.</p>
+    <p>The standing prompt is 1,266 characters, and the test suite pins that exact number. Add the tool schemas the profile offers and Tacit quotes the whole preamble per turn: about <strong>~841 tokens on Minimal</strong> (7 tools) and <strong>~2,466 on Default</strong> (22 tools). The figures are computed from the live configuration each time they are displayed, not typed into a table, and without an exact tokenizer installed they are labelled as estimates: the accounting module rounds characters up at 4 per token and says so in the interface.</p>
+    <p>Why does this matter? On an 8K model, 2,466 tokens of preamble is a quarter of the window before any work starts. A harness that never states its fixed cost leaves that trade hidden; Tacit makes it the first number you see and gives you the profile as the control.</p>
 
     <div class="panel scope">
       <p><b>Scope</b> A comparison against other harnesses on the same seven capabilities (read, write, edit, shell, grep, list, glob) is published in the repository with its methodology: characters divided by four, the heuristic Tacit itself uses when no tokenizer is installed. A smaller preamble is not a lower bill and not a higher solve rate; it is the term a person can control.</p>
@@ -152,7 +160,7 @@
     <ul>
       <li><a href="https://github.com/SebSilent/Tacit">github.com/SebSilent/Tacit</a> · source and README</li>
       <li><a href="https://sebsilent.github.io/Tacit/architecture.html">Architecture</a> · the loop, the worker, the session model</li>
-      <li><a href="https://sebsilent.github.io/Tacit/cost-and-profiles.html">Cost and profiles</a> · where the 841 and 2,304 numbers come from</li>
+      <li><a href="https://sebsilent.github.io/Tacit/cost-and-profiles.html">Cost and profiles</a> · where the 841 and 2,466 numbers come from</li>
       <li><a href="https://sebsilent.github.io/Tacit/isolation-and-audit.html">Isolation and audit</a> · sandbox backends and the append-only log</li>
       <li><a href="https://sebsilent.github.io/Tacit/testing-and-benchmarks.html">Testing and benchmarks</a> · the OpenBench methodology</li>
     </ul>
@@ -170,6 +178,6 @@
 </div>
 
 <footer><div class="wrap foot-inner"><span>Sebastián</span><span>Santiago, CL · UTC-3</span><span><a href="mailto:ssilent@protonmail.com">ssilent@protonmail.com</a></span></div></footer>
-
+<script src="/assets/i18n.js" defer></script>
 </body>
 </html>

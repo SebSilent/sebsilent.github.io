@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Droso · 案例研究 · Sebastián</title>
+<meta name="description" content="Droso 把智能体的决策做成在 BANC v888 连接组上的发放率仿真，语言、记忆与推理器官都以证据为准入门槛。">
+<link rel="canonical" href="https://sebsilent.dev/zh-cn/work/droso/">
+<link rel="alternate" hreflang="x-default" href="https://sebsilent.dev/">
+<link rel="alternate" hreflang="en" href="https://sebsilent.dev/en/work/droso/">
+<link rel="alternate" hreflang="zh-CN" href="https://sebsilent.dev/zh-cn/work/droso/">
+<link rel="alternate" hreflang="es" href="https://sebsilent.dev/es/work/droso/">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Droso · 案例研究 · Sebastián">
+<meta property="og:description" content="Droso 把智能体的决策做成在 BANC v888 连接组上的发放率仿真，语言、记忆与推理器官都以证据为准入门槛。">
+<meta property="og:url" content="https://sebsilent.dev/zh-cn/work/droso/">
+<meta property="og:image" content="https://sebsilent.dev/assets/img/og.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0d1112">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="mark" href="/zh-cn/"><span class="mark-box" aria-hidden="true">S</span><span>Sebastián</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/zh-cn/" aria-current="page">作品</a>
+      <a href="/zh-cn/about/">关于</a>
+      <a href="/zh-cn/#contact">联系</a>
+      
+      
+      
+      <span class="lang-switch" role="group" aria-label="Language"><a href="/en/work/droso/" hreflang="en" lang="en">EN</a><a href="/zh-cn/work/droso/" hreflang="zh-CN" lang="zh-CN" aria-current="true" class="is-active">简体中文</a><a href="/es/work/droso/" hreflang="es" lang="es">ES</a></span>
+      <a class="nav-gh" href="https://github.com/SebSilent" aria-label="GitHub profile"><svg width="19" height="19" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<section class="case-hero">
+  <div class="wrap">
+    <h1>Droso：决策运行在果蝇连接组上的智能体</h1>
+    <p class="standfirst">在重构的果蝇脑与腹神经索分块（BANC v888）上做的发放率仿真。语言、记忆、规划与程序合成是叠在这层底 substrate 上的器官，各自持有状态，并随智能体自身运行活动被更新。本页是案例研究；诚实的实验记录在仓库里。</p>
+    <div class="case-meta">
+            <span>案例研究 03 · 持续学习研究 · Python · 是研究，不是产品</span>
+<a href="https://github.com/SebSilent/Droso">源码：SebSilent/Droso</a>
+      <a href="https://sebsilent.github.io/Droso/">项目笔记</a>
+      <a href="https://doi.org/10.7910/DVN/7WTH1N">连接组数据：BANC v888</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+<div class="case-layout">
+<aside class="case-toc" aria-label="Case study sections">
+<div class="toc-head">目录</div>
+<a href="#what-this-is-exactly">它到底是什么</a>
+<a href="#decision-and-learning-cycle">决策与学习循环</a>
+<a href="#engineering-decisions-worth-attention">值得关注的工程决策</a>
+<a href="#evaluation-including-the-negative-results">评测，包括阴性结果</a>
+<a href="#limitations-and-unresolved-questions">局限与未解问题</a>
+<a href="#inspect-it">自己去查</a>
+</aside>
+<div class="case-content">
+<section class="case-section" id="what-this-is-exactly">
+<h2>它到底是什么</h2>
+    <p>Droso 是一个研究项目，而它是什么、不是什么，这个区分本身就是设计的一部分。它不是果蝇脑的生物物理仿真，也不是关于涌现式通用智能的宣称。它是在真实连接组一个被测量出的子图上做的发放率仿真，上面搭了智能体循环、语言器官、记忆与推理框架，学习通过三因子可塑性规则发生，而不是在一张由人挑选权重初值的网络上跑梯度下降。</p>
+    <p>底层是真实发表的数据：BANC v888 重建结果，被筛成一张带符号的核心图，含 <strong>12,867 个神经元与 173,294 个突触</strong>。这些数量由测试断言，不是由文字声明。</p>
+    <table class="cost-table" style="margin:16px 0">
+      <thead><tr><th scope="col">组件</th><th scope="col">数量</th><th scope="col">作用</th></tr></thead>
+      <tbody>
+        <tr><td><b>神经元</b></td><td>12,867</td><td>带符号核心图的节点</td></tr>
+        <tr><td><b>突触</b></td><td>173,294</td><td>带符号的连接</td></tr>
+        <tr><td><b>Kenyon 细胞</b></td><td>4,419</td><td>对输入的稀疏 k-of-n 编码</td></tr>
+        <tr><td><b>MBON</b></td><td>85 个，分 12 池</td><td>赢者通吃的决策输出</td></tr>
+        <tr><td><b>多巴胺能神经元</b></td><td>83</td><td>可塑性（奖赏）信号</td></tr>
+        <tr><td><b>投射神经元</b></td><td>382</td><td>感觉输入通路</td></tr>
+      </tbody>
+    </table>
+    <p>在静态图之上，每个运行实例会累积两万多个可塑性突触权重。可塑性规则是三因子的：资格迹记录一次决策中什么是活跃的，多巴胺为其结果打分，时序决定写入是否发生。</p>
+</section>
+
+<section class="case-section" id="decision-and-learning-cycle">
+<h2>决策与学习循环</h2>
+    <figure class="figure">
+      <img src="/assets/img/droso-cycle.svg" alt="Diagram of the Droso decision and learning cycle over the connectome substrate">
+      <figcaption>从感知到突触写入。底部的器官就是一般智能体所说的循环部分；它们之下的每一次尝试仍然会穿过连接组，好让学习规则所需的资格迹真实存在。</figcaption>
+    </figure>
+    <div class="about-cols" style="margin-top:30px">
+      <div>
+        <p style="font-size:15px">输入文本被确定性地哈希（blake2b）成 Kenyon 细胞群上的稀疏模式。活动沿当前突触权重传播。85 个蘑菇体输出神经元在 12 个池中做赢者通吃投票，并受智能体当下持有的目标调制。多巴胺能群体按结果放电，三因子规则精确更新那次决策中活跃的突触。</p>
+      </div>
+      <div>
+        <p style="font-size:15px">上层的器官包括：用 Hebb 学习更新的语义联想矩阵来承载词义的语言器官、逐词产出输出的序列器官、与感觉输入使用同一类神经元的目标器官（衰减半衰期 180 秒）、一个两层的推理框架，以及带类型占位的程序合成器。角色还原，也就是判断被回忆的句子中谁对谁做了什么，对由自身行动形成的记忆明显比对读来的文本更可靠，这一点是可度量的。</p>
+      </div>
+    </div>
+</section>
+
+<section class="case-section" id="engineering-decisions-worth-attention">
+<h2>值得关注的工程决策</h2>
+
+    <h3>让过程升级的是证据，不是断言</h3>
+    <p>候选过程，包括从外部语言模型得到的回答，只有通过加权的证据门槛才能升级为可信状态：被通过测试真正执行到的代码行权重最高，任务自身的断言接受该候选权重相同，跑起来但没被执行到的权重很低，仅能编译或解析则为零。这道门槛适用于一切，因此外部模型可以贡献事实，但不能跳过校验。</p>
+
+    <h3>外部模型是一条带护栏的知识通道</h3>
+    <p>当某个候选需要本地系统无法推出的事实时，就把那个缺口原样发往 OpenAI 兼容端点，调用与结果都被记录，本地解出的、语料辅助的与外部辅助的解法分开报告。不靠外部帮助解出的比例是被测量出来的，不是估的，上面那个留出集标题就是仅靠器官的数字。</p>
+
+    <h3>测量工具不能改写被测对象</h3>
+    <p>所有给智能体打分的工具进程都以只读方式加载在用状态，写入路径拒绝来自活动 house 之外任何进程的写。这条策略是一次有记录的事故的疤痕：一个拥有不受限写权限的测量工具覆盖了累积的记忆文件，其中大部分要靠血统机制找回。失败与修复都写在文档里。</p>
+
+    <h3>筛选框架给大脑打分，而不是给代码切片打分</h3>
+    <p>由器官本就会读取的那些标量组成一个基因组，按每个提问套用到新建的 house 上，在冻结的 24 题加上 18 个改写版本上评分。适应度是一个元组，硬约束排在最前：冻结集的通过数不得减少。没有加权求和，也不拿真实通过去换改写分数。</p>
+</section>
+
+<section class="case-section" id="evaluation-including-the-negative-results">
+<h2>评测，包括阴性结果</h2>
+    <p>测量层是本项目中最诚实的一部分，下面的数字都来自随附来源、已提交的产物。</p>
+    <table class="cost-table" style="margin:16px 0">
+      <thead><tr><th scope="col">度量</th><th scope="col">数值</th></tr></thead>
+      <tbody>
+        <tr><td>仅靠器官解出的留出提问</td><td><b>19 / 24</b></td></tr>
+        <tr><td>守卫脚本（热 / 冷）</td><td><b>8 / 8 at 1.00 / 1.00</b>，差值 +0.00</td></tr>
+        <tr><td>测试套件（密封运行）</td><td><b>1,164 passed, 3 skipped, exit 0</b> · 密封的套件清单，2026-11-03，已提交进仓库</td></tr>
+        <tr><td>改写探针</td><td>14 个未见改写中 0 个通过</td></tr>
+        <tr><td>标量筛选代数</td><td>10 代， <b>无一</b> 超过对照基因组</td></tr>
+        <tr><td>综合适应度</td><td>在给定的 SAN 行上限下为 0.6834</td></tr>
+      </tbody>
+    </table>
+
+    <p>表中有三行值得多说几句。</p>
+    <p><strong>十代变异都没有超过对照基因组，而这套仪器先测了自己的噪声底。</strong> 第 0 代对同一基因组的三个克隆打分，三者的失败阶段完全一致，这正是仪器可信的依据。随后一代又一代要么毫无作用，要么丢掉一个受保护的不变量，与守卫的预测一致。有一个疑似修复，最后发现它是为一个被错标了十代的缺陷做的：一个被归入 recall 的失败其实是理解失败，而这次错分是靠给统计加探针发现的，不是靠加功能。</p>
+    <p><strong>有一个确实有效的修复被主动丢掉了。</strong> 本项目最强的单个结果（E23）把封闭类疑问句法从覆盖率分母中排除，在九个失败提问中最多救回五个；但它同时打破了一个受保护的不变量，因为守卫的正确拒绝恰恰依赖分母被抬高，而修复正是把它压低。修复有效，却不能部署，这比“什么也没找到”说得更清楚，而这类结论只有在你不肯把守卫藏起来时才拿得到。</p>
+    <p><strong>六个因素已被探针排除，四个被否证的修复以惰性形式留在器官里。</strong> 每个失败的基因都留在代码里，由默认关闭的开关挡住，旁边记着它的否证结论。删掉一个被否证的结果，等于邀请三年后再试一遍；留着它，记录才成为构建的一部分。</p>
+
+    <div class="panel scope">
+      <p><b>适用范围</b> 这些数字来自在记录提交上做的快照运行，每个数字对应的文件都列在 README 的快照表里。留出集是项目自己设计的 24 个提问，语言域很窄；改写探针是 0/14，因此超出所学措辞的泛化能力并未被证明，也照此说明。关于测试数量：仓库 README 的徽章是较早一轮套件（734 通过），而当前可归因的测量是提交在 <code>experiments/G0-prime/results/suite_manifest.json</code>  的密封清单（收集 1,167、通过 1,164、失败 0、跳过 3、退出码 0，记录于 2026-11-03）。题目增加时套件也随之变大，徽章落后于清单。Droso 不是一个完成的系统；它是一台会产出关于自身架构的可度量假阴性的仪器。</p>
+    </div>
+</section>
+
+<section class="case-section" id="limitations-and-unresolved-questions">
+<h2>局限与未解问题</h2>
+    <ul>
+      <li>分数一直停在 19/24（仅靠器官）；覆盖率门槛的边界现已诊断到单个提问，结论是：以当前机制，守卫与这些失败无法同时满足。下一步需要一种表示“不存在”的方法，这已作为设计预先登记，尚未实现。</li>
+      <li>有一个测试调用了代码库中并未定义的方法；是否存在让外部模型直接执行动作的在用路径仍未定，知识通道目前只接受文本。</li>
+      <li>更早的种群合并实验一度显示合并独立实例有收益；测量被更正后，该收益不再成立，实验状态记为未解决，而不是重新叙述一遍。</li>
+      <li>由阅读形成的记忆，其角色还原弱于由行动形成的记忆，这个不对称是被报告出来的，不是被调掉的。</li>
+    </ul>
+</section>
+
+<section class="case-section" id="inspect-it">
+<h2>自己去查</h2>
+    <ul>
+      <li><a href="https://github.com/SebSilent/Droso">github.com/SebSilent/Droso</a> · 源码、测试、工具、证据文件</li>
+      <li><a href="https://sebsilent.github.io/Droso/">项目笔记站点</a> · 实验的持续记录</li>
+      <li><a href="https://doi.org/10.7910/DVN/7WTH1N">BANC v888</a> · 本工作所依据的连接组数据（CC BY 4.0，仓库中已注明）</li>
+      <li><code>docs/evidence/</code> · E8 至 E24 的每个实验，含预注册与否证</li>
+    </ul>
+</section>
+</div>
+</div>
+</div>
+
+<div class="wrap case-foot">
+  <a href="/zh-cn/work/bonsai-harness/">← 上一篇：Bonsai Harness</a>
+  <div class="prev-next">
+    <span style="color:var(--fadetext)">03 / 03</span>
+    <a href="/zh-cn/#work">回到精选作品 →</a>
+  </div>
+</div>
+
+<footer><div class="wrap foot-inner">
+    <span class="translation-note">中文内容由翻译工具协助编写。我的主要技术沟通语言是英语。</span><span>Sebastián</span><span>圣地亚哥，智利 · UTC-3</span><span><a href="mailto:ssilent@protonmail.com">ssilent@protonmail.com</a></span></div></footer>
+<script src="/assets/i18n.js" defer></script>
+</body>
+</html>

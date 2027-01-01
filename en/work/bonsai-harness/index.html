@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonsai Harness · case study · Sebastián</title>
+<meta name="description" content="Bonsai Harness compiles a bounded artificial context from persistent .mind state and the current percept, instead of replaying a transcript.">
+<link rel="canonical" href="https://sebsilent.dev/en/work/bonsai-harness/">
+<link rel="alternate" hreflang="x-default" href="https://sebsilent.dev/">
+<link rel="alternate" hreflang="en" href="https://sebsilent.dev/en/work/bonsai-harness/">
+<link rel="alternate" hreflang="zh-CN" href="https://sebsilent.dev/zh-cn/work/bonsai-harness/">
+<link rel="alternate" hreflang="es" href="https://sebsilent.dev/es/work/bonsai-harness/">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bonsai Harness · case study · Sebastián">
+<meta property="og:description" content="Bonsai Harness compiles a bounded artificial context from persistent .mind state and the current percept, instead of replaying a transcript.">
+<meta property="og:url" content="https://sebsilent.dev/en/work/bonsai-harness/">
+<meta property="og:image" content="https://sebsilent.dev/assets/img/og.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0d1112">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="mark" href="/en/"><span class="mark-box" aria-hidden="true">S</span><span>Sebastián</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/en/" aria-current="page">Work</a>
+      <a href="/en/about/">About</a>
+      <a href="/en/#contact">Contact</a>
+      
+      
+      
+      <span class="lang-switch" role="group" aria-label="Language"><a href="/en/work/bonsai-harness/" hreflang="en" lang="en" aria-current="true" class="is-active">EN</a><a href="/zh-cn/work/bonsai-harness/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/es/work/bonsai-harness/" hreflang="es" lang="es">ES</a></span>
+      <a class="nav-gh" href="https://github.com/SebSilent" aria-label="GitHub profile"><svg width="19" height="19" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<section class="case-hero">
+  <div class="wrap">
+    <h1>Bonsai Harness: context is recompiled, never accumulated</h1>
+    <p class="standfirst">A standalone harness for the Bonsai models, small-context engines with a raw window measured in the tens of thousands of tokens. The harness compiles one bounded desk per turn from durable `.mind` state and the current percept, on a frozen wire contract, instead of replaying the conversation. Its artificial-context path lets a 16k window answer queries from ~500k-token corpora.</p>
+    <div class="case-meta">
+            <span>Case study 02 · Artificial-context architecture · Python, SQLite, FastAPI</span>
+<a href="https://github.com/SebSilent/Bonsai-Harness">Source: SebSilent/Bonsai-Harness</a>
+      <a href="https://sebsilent.dev/Bonsai-Harness/">Artificial-context results</a>
+      <span>Frozen desk contract v1.0, canonical hash in code</span>
+      <span>MIT license</span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+<div class="case-layout">
+<aside class="case-toc" aria-label="Case study sections">
+<div class="toc-head">Contents</div>
+<a href="#problem-and-motivation">Problem and motivation</a>
+<a href="#architecture">Architecture</a>
+<a href="#engineering-decisions-worth-attention">Engineering decisions worth attention</a>
+<a href="#evaluation">Evaluation</a>
+<a href="#artificial-context">Artificial context</a>
+<a href="#limitations-and-open-questions">Limitations and open questions</a>
+<a href="#inspect-it">Inspect it</a>
+</aside>
+<div class="case-content">
+<section class="case-section" id="problem-and-motivation">
+<h2>Problem and motivation</h2>
+    <p>An agent loop ships its whole transcript to the model on every step, and it ships it to a window the model actually has. For a small-context model that architecture is arithmetic, not opinion: a conversation that exceeds the raw window either loses its old turns or forces a summary pipeline whose summaries are lossy, undocumented state.</p>
+    <p>Bonsai Harness rests on one invariant, written at the top of the compiler module: <strong>the context is never accumulated; it is recompiled.</strong> History lives in durable, indexed stores. Each turn, the harness compiles a working desk from that state plus the current percept. The model never sees a transcript; it sees selected, token-accounted state with provenance.</p>
+    <p>This is a separation of three layers, not a claim of unlimited context: persistent knowledge lives in the <code>.mind</code> store; the desk compiler selects state for the turn; the model reads only the compiled desk.</p>
+</section>
+
+<section class="case-section" id="architecture">
+<h2>Architecture</h2>
+    <figure class="figure">
+      <img src="/assets/img/desk-cycle.svg" alt="Diagram of the desk compilation cycle with the mind store, compiler, wire format and commit pipeline">
+      <figcaption>The full cycle. Every arrow is a code path with pinned tests; the commit side is the one that touches durable state.</figcaption>
+    </figure>
+    <div class="about-cols" style="margin-top:30px">
+      <div>
+        <h3 style="font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px">The .mind store</h3>
+        <p style="font-size:15px">One mind is one directory: a versioned SQLite database as the authoritative index, content-addressed blobs beside it holding the bytes (raw outputs, KV/soft-page payloads, vector pages). Immutable observations (events, pins, commits, rejected deltas) sit beside versioned projections (ledger, tasks, context items), so an updated pin is a new row and superseded assertions keep both rows with links. Idempotency comes from unique constraints on stable external ids, and fork/merge lineage is explicit rows, so a fork never touches its parent.</p>
+      </div>
+      <div>
+        <h3 style="font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px">The desk compiler</h3>
+        <p style="font-size:15px">Compiles the desk from the store and the percept. Deterministic: same mind revision, same percept, same phase, byte-identical output, with recency ranked by insertion order and never by wall clock. Every section is token-accounted. If the desk, tool schemas, reserved output and safety margin will not fit the window, the compiler raises <code>DeskOverflow</code> instead of shipping what cannot be served. Anything droppable (expansions, periphery stubs, scratch) is dropped explicitly and logged; ledger entries, pins and the percept are never silently cut.</p>
+      </div>
+    </div>
+</section>
+
+<section class="case-section" id="engineering-decisions-worth-attention">
+<h2>Engineering decisions worth attention</h2>
+
+    <h3>A frozen wire contract</h3>
+    <p>The desk format is a versioned contract with a canonical hash committed in code, a fixed section order (HEADER, OPERATING_CONTRACT, LEDGER, PINS, EXPANDED_MEMORY, PERIPHERY, TOOLS, PERCEPT, SCRATCH), a byte-stable operating contract under 200 words, and one section order change away from being a different protocol. The point is testability: the model side gates on the frozen contract, the harness gates on the same hash, and neither can drift silently.</p>
+
+    <h3>Unselected context stays addressable</h3>
+    <p>State the compiler did not select still appears in the desk as <code>STUB mem:id</code> lines. The model can FOCUS a stub next turn and receive the full page. That makes selective compaction safe: left-out context is addressable, not lost. An append-only window does not have this property.</p>
+
+    <h3>Model output is a directive grammar, parsed strictly and tolerantly, both always</h3>
+    <p>The model returns typed directives inside fenced blocks: FOCUS, PERIPHERY, DISMISS, SAVE, PIN, ASK (WAKE is capability-gated off in v1, with the contract's refusal reason quoted in code). Parsing is to typed structures, never execution of text; bounds on counts, payloads and vocabularies are enforced at parse time. Every parse runs both a strict and a tolerant counter and logs both. That pairing exists because of a measured finding, recorded in the repo as M-003: the stock model produced protocol-valid replies in 0 of 10 turns, with fine semantic comprehension, and 9 of the 10 failures were unclosed fences. The strict verdict is still the law; the tolerant read tells you what the model meant, which is the difference between a broken protocol and a measurable adaptation surface.</p>
+
+    <h3>Commit authority is separate from proposal authority</h3>
+    <p>SAVE and PIN directives create proposals with evidence refs and a base revision. A separate evidence-resolved commit pipeline decides whether a proposal lands: evidence is checked, conflicts supersede rather than overwrite, and a rejected proposal comes back on the ledger so the model does not repeat it unchanged. The operating contract states this as rule: never claim a write succeeded before the LEDGER confirms it.</p>
+
+    <h3>A phase machine that refuses to bill five calls for trivial work</h3>
+    <p>Turns move through PERCEIVE, RECALL, DELIBERATE, VERIFY and COMMIT, but the phase choice is a deterministic function of task state: evidence in hand, unverified writes, accepted deltas, open searches. A trivial interaction runs one phase and records the other four as skipped, with a reason. Two things are not skippable: VERIFY when verification is owed, and COMMIT when accepted deltas exist. The machine's state is persisted per task, so a process death resumes the phase, not a fresh conversation.</p>
+
+    <h3>Search and parliament on the same store</h3>
+    <p>Large historical questions run as resumable, persisted search tasks with bounded beams, step caps and evidence caps; a restart continues the search rather than restarting it. Parliament mode forks the mind read-only for each bounded worker, adds an adversarial verifier hunting counter-evidence, and merges findings while preserving disagreements, with coverage measured in distinct evidence citations rather than votes.</p>
+</section>
+
+<section class="case-section" id="evaluation">
+<h2>Evaluation</h2>
+    <p><code>bonsai/bonsai_bench.py</code> builds deterministic case families with exact keys and grading: N1 needle-at-scale (exact facts interleaved through 160 filler turns, graded on recall plus citation), N2 multi-hop (a four-hop chain across distant episodes with distractor chains), N3 state consistency, N7 corruption (hallucinated evidence, oversized payloads and stale state, graded on rejection), and N8 adversarial retrieval (near-duplicate entities, superseded temporal state, and an answerable-looking question that must abstain). Four baselines grade against the desk arm: append-only transcript, compact digest, and lexical RAG.</p>
+    <p>The hard observational test in <code>bench/</code> is explicit about the arithmetic it stages: a two-turn brief of about 2,000 tokens, then a flood of forty replies of roughly 22,000 tokens on top, before a build command arrives. On a raw 16k window the palette, the file plan, the retraction and the footer from the brief are all older than the window. The key grades 11 exact details across the files the model then writes, including a supersession that must have landed and a formal code that must outlive the branding. The repo ships the flood tool, both specs, the build prompt, and the key, so the run is repeatable, and the same turn order replayed in the engine's own chat, raw window only, is the control where the brief goes missing.</p>
+    <p>The suite that guards the architecture is small and runs in seconds offline: 146 tests pass on the current tree, covering compiler determinism, directive grammar, phase machine, store versioning and idempotency, search resumption, parliament honesty rules, lazy-grammar transport, artificial-context retrieval, big-prompt routing, and the bench generators.</p>
+
+    <div class="panel scope">
+      <p><b>Scope</b> Bonsai Harness is new and still evolving. The deterministic suites prove paging, persistence, rejection, abstention, resumption, and artificial-context routing. The published stress results come from reproducible repository scripts against the local Bonsai runner; they are not a multi-model benchmark. The architecture makes a 16k window operate over ~500k-token corpora. It does not claim that every model or corpus behaves the same way.</p>
+    </div>
+</section>
+
+<section class="case-section" id="artificial-context">
+<h2>Artificial context</h2>
+<p>The long-context mode is artificial context, not “memory” in the `.md`/`.txt` sense. It uses SQL/`.mind` events, bounded chunk digests, multi-query retrieval, durable pins, and an evidence-first prompt. The model still has a 16k window; the harness compiles a smaller working context from a much larger corpus.</p>
+<p>In the published stress run, a real repo docs/code corpus of about <strong>592k estimated tokens</strong> was queried through the harness path. Naive 16k truncation failed because the needle was outside the prefix. The artificial-context path retrieved the needle, and the live model answered correctly using only <strong>6,154 actual prompt tokens</strong>.</p>
+<div class="panel scope">
+<p><b>Published results</b> The <a href="https://sebsilent.dev/Bonsai-Harness/">Bonsai Harness artificial-context page</a> carries the stress matrix, reproduction commands, and machine-readable result hashes.</p>
+</div>
+</section>
+
+<section class="case-section" id="limitations-and-open-questions">
+<h2>Limitations and open questions</h2>
+    <ul>
+      <li>Protocol adherence is the hard boundary: models need the tolerant parser alongside the strict one, and the strict grammar is still the gate. Adaptation of small models to the frozen contract is measured, not solved.</li>
+      <li>The default decomposition strategies for multi-hop search are hand-provided; model-guided decomposition rides the same state but is not the default path yet.</li>
+      <li>Parliament coverage, daemon schedules and desk profiles are tuned for the Bonsai runner on a local endpoint; no other engine has been graded.</li>
+      <li>The desk is one system message by design. Long-context models change this trade, and the compiler's refusal behaviour rather than silent truncation is what keeps the harness honest under every window size.</li>
+      <li>For long-context answers, the final prompt path is intentionally lazy-grammar-free. Grammar is an optional follow-up state extraction step; using it on the final answer can suppress prose and citations.</li>
+    </ul>
+</section>
+
+<section class="case-section" id="inspect-it">
+<h2>Inspect it</h2>
+    <ul>
+      <li><a href="https://github.com/SebSilent/Bonsai-Harness">github.com/SebSilent/Bonsai-Harness</a> · source, console, bench</li>
+      <li><a href="https://sebsilent.dev/Bonsai-Harness/">sebsilent.dev/Bonsai-Harness</a> · artificial-context stress page</li>
+      <li><code>bonsai/desk_compiler.py</code> · the invariant and the eight compile rules, in the module docstring</li>
+      <li><code>bonsai/long_context.py</code> · artificial-context chunking, retrieval, summarization, fallback, and telemetry</li>
+      <li><code>bench/RUN.md</code> and <code>bench/KEY.md</code> · the flood test, its arithmetic, and the 11-point key</li>
+      <li><code>tests/</code> · 14 files, 146 tests, no model server required for the offline suite</li>
+    </ul>
+</section>
+</div>
+</div>
+</div>
+
+<div class="wrap case-foot">
+  <a href="/en/work/tacit/">← Previous: Tacit</a>
+  <div class="prev-next">
+    <span style="color:var(--fadetext)">02 / 03</span>
+    <a href="/en/work/droso/">Next: Droso →</a>
+  </div>
+</div>
+
+<footer><div class="wrap foot-inner"><span>Sebastián</span><span>Santiago, CL · UTC-3</span><span><a href="mailto:ssilent@protonmail.com">ssilent@protonmail.com</a></span></div></footer>
+<script src="/assets/i18n.js" defer></script>
+</body>
+</html>
