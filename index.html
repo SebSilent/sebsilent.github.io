@@ -100,7 +100,7 @@
       <a href="/work/bonsai-harness/">
         <span class="num">02</span>
         <span class="name">Bonsai Harness</span>
-        <span class="tag">compiled desks for small-context models</span>
+        <span class="tag">artificial context for small-context models</span>
         <span class="go">case study →</span>
       </a>
       <a href="/work/droso/">
@@ -174,11 +174,11 @@
       </figure>
       <div>
         <h3>Context is recompiled, never accumulated</h3>
-        <p class="lede">A small-context model should not need its entire conversation shipped to it on every request. Bonsai Harness never replays a transcript. Every turn, the harness compiles one bounded system row from durable state and the current percept, on a frozen wire contract.</p>
+        <p class="lede">A small-context model should not need its entire conversation or corpus shipped to it on every request. Bonsai Harness never replays a transcript. Every turn, the harness compiles one bounded artificial context from durable `.mind` state and the current percept, on a frozen wire contract.</p>
         <p>The separation is the architecture: durable knowledge lives in a versioned SQLite store with content-addressed blobs, the compiler turns selected state plus the percept into a deterministic, token-accounted desk, and the model's immediate context is the desk itself. FOCUS pages honour into the next turn; SAVE, PIN and DELTA proposals land only after an evidence-resolved commit pipeline accepts them.</p>
-        <p>Overflow is refused rather than truncated. Unselected memory still appears as addressable stubs, which is how a needle stored 40 turns earlier gets found. A deterministic phase machine, memory daemons, multi-hop search, and an adversarial-readout parliament mode ride on the same store.</p>
+        <p>Overflow is refused rather than truncated. Unselected context still appears as addressable stubs, which is how a needle stored 40 turns earlier gets found. A deterministic phase machine, artificial-context daemons, multi-hop search, and an adversarial-readout parliament mode ride on the same store. The published stress result: a ~592k-token real corpus was answered through a 16k model window using only 6,154 actual prompt tokens.</p>
         <p class="kicker kicker--faded" style="margin-top:28px"><a href="/work/bonsai-harness/">Read the case study →</a></p>
-        <p style="font-size:13px; color:var(--fadetext); font-family:var(--mono)"><a href="https://github.com/SebSilent/Bonsai-Harness">source + bench</a></p>
+        <p style="font-size:13px; color:var(--fadetext); font-family:var(--mono)"><a href="https://github.com/SebSilent/Bonsai-Harness">source + bench</a> · <a href="https://sebsilent.dev/Bonsai-Harness/">artificial-context results</a></p>
       </div>
     </div>
   </div>
