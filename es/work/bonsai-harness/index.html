@@ -116,7 +116,7 @@
 <h2>Evaluación</h2>
     <p><code>bonsai/bonsai_bench.py</code> construye familias de casos deterministas con claves y puntajes exactos: N1 needle-a-escala (hechos exactos intercalados en 160 turnos de relleno, puntuado en recall más cita), N2 multi-salto (cadena de cuatro saltos entre episodios lejanos con cadenas distractoras), N3 consistencia de estado, N7 corrupción (evidencia alucinada, payloads gigantes y estado rancio, puntuado en rechazo) y N8 recuperación adversaria (entidades casi duplicadas, estado temporal reemplazado y una pregunta que parece respondible pero debe abstenerse). Cuatro líneas base se puntúan contra el brazo desk: transcripción de sólo append, digest compacto y RAG léxico.</p>
     <p>El test observacional duro de <code>bench/</code>  explicita la aritmética que arma: un brief de dos turnos de unos 2.000 tokens, luego una inundación de cuarenta respuestas de unos 22.000 tokens encima, antes de que llegue la orden de construir. En una ventana bruta de 16k, la paleta, el plan de archivos, la retracción y el footer del brief son todos más viejos que la ventana. La clave puntúa 11 detalles exactos en los archivos que el modelo escribe después, incluida una sustitución que debió aterrizar y un código formal que debe sobrevivir al branding. El repo trae la herramienta de inundación, ambas specs, el prompt de build y la clave, así que la corrida es repetible, y el mismo orden de turnos reproducido en el chat propio del motor, sólo con la ventana bruta, es el control donde el brief desaparece.</p>
-    <p>La suite que cuida la arquitectura es chica y corre en segundos offline: 146 tests pasan en el árbol actual, cubriendo determinismo del compilador, gramática de directivas, máquina de fases, versionado e idempotencia del almacén, reanudación de búsqueda, reglas de honestidad del parlamento, transporte de gramática perezosa, recuperación de contexto artificial, enrutado de prompts grandes y los generadores del bench.</p>
+    <p>La suite que cuida la arquitectura es chica y corre en segundos offline: 161 tests pasan en el árbol actual, cubriendo determinismo del compilador, gramática de directivas, máquina de fases, versionado e idempotencia del almacén, reanudación de búsqueda, reglas de honestidad del parlamento, transporte de gramática perezosa, recuperación de contexto artificial, enrutado de prompts grandes y los generadores del bench.</p>
 
     <div class="panel scope">
       <p><b>Alcance</b> Bonsai Harness es nuevo y sigue evolucionando. Las suites deterministas prueban paginación, persistencia, rechazo, abstención, reanudación y enrutado de contexto artificial. Los resultados de estrés publicados vienen de scripts reproducibles del repositorio contra el runner Bonsai local; no son un benchmark multi-modelo. La arquitectura hace que una ventana de 16k opere sobre corpora de ~500k tokens. No afirma que todo modelo o corpus se comporte igual.</p>
@@ -126,7 +126,7 @@
 <section class="case-section" id="artificial-context">
 <h2>Contexto artificial</h2>
 <p>El modo de contexto largo es contexto artificial, no “memoria” en el sentido de `.md`/`.txt`. Usa eventos SQL/`.mind`, digests de chunk acotados, recuperación multi-consulta, pins duraderos y un prompt de evidencia primero. El modelo sigue teniendo una ventana de 16k; el harness compila un contexto de trabajo más chico desde un corpus mucho más grande.</p>
-<p>En la corrida de estrés publicada, un corpus real de docs/código de repositorio de unos <strong>592k tokens estimados</strong>  fue consultado por la ruta del harness. El truncado ingenuo de 16k falló porque la needle estaba fuera del prefijo. La ruta de contexto artificial recuperó la needle, y el modelo en vivo respondió bien usando sólo <strong>6.154 tokens reales de prompt</strong>.</p>
+<p>En la corrida de estrés publicada, un corpus real de docs/código de repositorio de unos <strong>620k tokens estimados</strong> fue consultado por la ruta del harness. El truncado ingenuo de 16k falló porque la needle estaba fuera del prefijo. La ruta de contexto artificial recuperó la needle, y el modelo en vivo con ingesta cruda respondió bien usando <strong>13.227–14.247 tokens reales de prompt</strong>. La serie N cruda post-overhaul marca <strong>3/10</strong>; el viejo 10/10 estaba predestilado.</p>
 <div class="panel scope">
 <p><b>Resultados publicados</b> La <a href="https://sebsilent.dev/Bonsai-Harness/">página de contexto artificial de Bonsai Harness</a>  trae la matriz de estrés, los comandos de reproducción y hashes de resultados legibles por máquina.</p>
 </div>
@@ -151,7 +151,7 @@
       <li><code>bonsai/desk_compiler.py</code> · la invariant y las ocho reglas de compilación, en el docstring del módulo</li>
       <li><code>bonsai/long_context.py</code> · chunking, recuperación, resumen, fallback y telemetría de contexto artificial</li>
       <li><code>bench/RUN.md</code> y <code>bench/KEY.md</code> · el test de inundación, su aritmética y la clave de 11 puntos</li>
-      <li><code>tests/</code> · 14 archivos, 146 tests, la suite offline no requiere servidor de modelo</li>
+      <li><code>tests/</code> · 17 archivos, 161 tests, la suite offline no requiere servidor de modelo</li>
     </ul>
 </section>
 </div>

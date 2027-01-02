@@ -116,7 +116,7 @@
 <h2>Evaluation</h2>
     <p><code>bonsai/bonsai_bench.py</code> builds deterministic case families with exact keys and grading: N1 needle-at-scale (exact facts interleaved through 160 filler turns, graded on recall plus citation), N2 multi-hop (a four-hop chain across distant episodes with distractor chains), N3 state consistency, N7 corruption (hallucinated evidence, oversized payloads and stale state, graded on rejection), and N8 adversarial retrieval (near-duplicate entities, superseded temporal state, and an answerable-looking question that must abstain). Four baselines grade against the desk arm: append-only transcript, compact digest, and lexical RAG.</p>
     <p>The hard observational test in <code>bench/</code> is explicit about the arithmetic it stages: a two-turn brief of about 2,000 tokens, then a flood of forty replies of roughly 22,000 tokens on top, before a build command arrives. On a raw 16k window the palette, the file plan, the retraction and the footer from the brief are all older than the window. The key grades 11 exact details across the files the model then writes, including a supersession that must have landed and a formal code that must outlive the branding. The repo ships the flood tool, both specs, the build prompt, and the key, so the run is repeatable, and the same turn order replayed in the engine's own chat, raw window only, is the control where the brief goes missing.</p>
-    <p>The suite that guards the architecture is small and runs in seconds offline: 146 tests pass on the current tree, covering compiler determinism, directive grammar, phase machine, store versioning and idempotency, search resumption, parliament honesty rules, lazy-grammar transport, artificial-context retrieval, big-prompt routing, and the bench generators.</p>
+    <p>The suite that guards the architecture is small and runs in seconds offline: 161 tests pass on the current tree, covering compiler determinism, directive grammar, phase machine, store versioning and idempotency, search resumption, parliament honesty rules, lazy-grammar transport, artificial-context retrieval, big-prompt routing, and the bench generators.</p>
 
     <div class="panel scope">
       <p><b>Scope</b> Bonsai Harness is new and still evolving. The deterministic suites prove paging, persistence, rejection, abstention, resumption, and artificial-context routing. The published stress results come from reproducible repository scripts against the local Bonsai runner; they are not a multi-model benchmark. The architecture makes a 16k window operate over ~500k-token corpora. It does not claim that every model or corpus behaves the same way.</p>
@@ -126,7 +126,7 @@
 <section class="case-section" id="artificial-context">
 <h2>Artificial context</h2>
 <p>The long-context mode is artificial context, not “memory” in the `.md`/`.txt` sense. It uses SQL/`.mind` events, bounded chunk digests, multi-query retrieval, durable pins, and an evidence-first prompt. The model still has a 16k window; the harness compiles a smaller working context from a much larger corpus.</p>
-<p>In the published stress run, a real repo docs/code corpus of about <strong>592k estimated tokens</strong> was queried through the harness path. Naive 16k truncation failed because the needle was outside the prefix. The artificial-context path retrieved the needle, and the live model answered correctly using only <strong>6,154 actual prompt tokens</strong>.</p>
+<p>In the published stress run, a real repo docs/code corpus of about <strong>620k estimated tokens</strong> was queried through the harness path. Naive 16k truncation failed because the needle was outside the prefix. The artificial-context path retrieved the needle, and the live raw-ingest model answered correctly using <strong>13,227–14,247 actual prompt tokens</strong>. The honest post-overhaul N-suite raw live score is <strong>3/10</strong>; the old 10/10 was pre-distilled.</p>
 <div class="panel scope">
 <p><b>Published results</b> The <a href="https://sebsilent.dev/Bonsai-Harness/">Bonsai Harness artificial-context page</a> carries the stress matrix, reproduction commands, and machine-readable result hashes.</p>
 </div>
@@ -151,7 +151,7 @@
       <li><code>bonsai/desk_compiler.py</code> · the invariant and the eight compile rules, in the module docstring</li>
       <li><code>bonsai/long_context.py</code> · artificial-context chunking, retrieval, summarization, fallback, and telemetry</li>
       <li><code>bench/RUN.md</code> and <code>bench/KEY.md</code> · the flood test, its arithmetic, and the 11-point key</li>
-      <li><code>tests/</code> · 14 files, 146 tests, no model server required for the offline suite</li>
+      <li><code>tests/</code> · 17 files, 161 tests, no model server required for the offline suite</li>
     </ul>
 </section>
 </div>
